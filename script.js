@@ -1,141 +1,227 @@
 (() => {
-  const $ = (id) => document.getElementById(id);
-  const welcome = $("welcome");
-  const audio = $("backgroundMusic");
-  const player = $("musicPlayer");
-  const musicToggle = $("musicToggle");
-  const musicStatus = $("musicStatus");
-  const muteToggle = $("muteToggle");
-  const volume = $("volume");
+  const byId = id => document.getElementById(id);
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const preloader = byId("preloader");
+  const progressBar = byId("loadProgress");
+  const progressPercent = byId("loadPercent");
+  const welcome = byId("welcome");
+  const audio = byId("backgroundMusic");
+  const player = byId("musicPlayer");
+  const playerButton = byId("musicToggle");
+  const playerStatus = byId("musicStatus");
+  const muteButton = byId("muteToggle");
+  const volume = byId("volume");
+  const headerMusic = byId("headerMusic");
+  const headerMusicLabel = byId("headerMusicLabel");
+  let musicStarted = false;
+
+  // A quiet, brief entry sequence; it never blocks the invitation for long.
+  let loadValue = 0;
+  const loadTimer = window.setInterval(() => {
+    loadValue = Math.min(92, loadValue + 8 + Math.random() * 12);
+    if (progressBar) progressBar.style.width = loadValue + "%";
+    if (progressPercent) progressPercent.textContent = String(Math.round(loadValue)).padStart(2, "0") + "%";
+  }, 90);
+
+  function finishLoading() {
+    window.clearInterval(loadTimer);
+    if (progressBar) progressBar.style.width = "100%";
+    if (progressPercent) progressPercent.textContent = "100%";
+    window.setTimeout(() => {
+      if (preloader) preloader.classList.add("is-done");
+      document.body.classList.remove("is-loading");
+    }, reduceMotion ? 0 : 350);
+  }
+  if (document.readyState === "complete") finishLoading();
+  else window.addEventListener("load", finishLoading, { once: true });
 
   function closeWelcome() {
-    welcome.hidden = true;
+    if (welcome) welcome.classList.add("is-hidden");
     document.body.classList.remove("no-scroll");
   }
+
   async function startMusic() {
+    if (!audio) return;
     try {
-      audio.volume = Number(volume.value);
+      audio.volume = Number(volume ? volume.value : 0.45);
       await audio.play();
-      player.classList.add("playing");
-      musicToggle.textContent = "Ⅱ";
-      musicToggle.setAttribute("aria-label", "Pause music");
-      musicStatus.textContent = "Now playing";
+      musicStarted = true;
+      if (player) player.classList.add("is-playing");
+      if (playerButton) {
+        playerButton.textContent = "Ⅱ";
+        playerButton.setAttribute("aria-label", "Pause music");
+      }
+      if (playerStatus) playerStatus.textContent = "Now playing";
+      if (headerMusicLabel) headerMusicLabel.textContent = "Music on";
+      if (headerMusic) headerMusic.setAttribute("aria-label", "Pause music");
     } catch (error) {
-      musicStatus.textContent = "Could not play — tap retry";
-      musicToggle.textContent = "▶";
-      console.warn("Audio playback failed:", error);
+      if (playerStatus) playerStatus.textContent = "Tap to retry music";
+      if (headerMusicLabel) headerMusicLabel.textContent = "Play music";
+      console.warn("Audio playback was blocked or unavailable.", error);
     }
   }
-  $("enterMusic").addEventListener("click", async () => { closeWelcome(); await startMusic(); });
-  $("enterSilent").addEventListener("click", closeWelcome);
-  musicToggle.addEventListener("click", async () => {
+
+  function pauseMusic() {
+    if (!audio) return;
+    audio.pause();
+    musicStarted = false;
+    if (player) player.classList.remove("is-playing");
+    if (playerButton) {
+      playerButton.textContent = "▶";
+      playerButton.setAttribute("aria-label", "Play music");
+    }
+    if (playerStatus) playerStatus.textContent = "Paused";
+    if (headerMusicLabel) headerMusicLabel.textContent = "Play music";
+    if (headerMusic) headerMusic.setAttribute("aria-label", "Play music");
+  }
+
+  const enterMusic = byId("enterMusic");
+  const enterSilent = byId("enterSilent");
+  if (enterMusic) enterMusic.addEventListener("click", async () => {
+    closeWelcome();
+    await startMusic();
+  });
+  if (enterSilent) enterSilent.addEventListener("click", closeWelcome);
+
+  if (playerButton) playerButton.addEventListener("click", async () => {
     if (audio.paused) await startMusic();
-    else {
-      audio.pause(); player.classList.remove("playing"); musicToggle.textContent = "▶";
-      musicToggle.setAttribute("aria-label", "Play music"); musicStatus.textContent = "Paused";
-    }
+    else pauseMusic();
   });
-  muteToggle.addEventListener("click", () => {
+  if (headerMusic) headerMusic.addEventListener("click", async () => {
+    if (!audio) return;
+    if (audio.paused) await startMusic();
+    else pauseMusic();
+  });
+  if (muteButton) muteButton.addEventListener("click", () => {
     audio.muted = !audio.muted;
-    muteToggle.textContent = audio.muted ? "♪̸" : "♪";
-    muteToggle.setAttribute("aria-label", audio.muted ? "Unmute music" : "Mute music");
-    musicStatus.textContent = audio.muted ? "Muted" : (audio.paused ? "Music is off" : "Now playing");
+    muteButton.textContent = audio.muted ? "♪̸" : "♪";
+    muteButton.setAttribute("aria-label", audio.muted ? "Unmute music" : "Mute music");
+    if (playerStatus) playerStatus.textContent = audio.muted ? "Muted" : (audio.paused ? "Music is off" : "Now playing");
   });
-  volume.addEventListener("input", () => {
+  if (volume) volume.addEventListener("input", () => {
     audio.volume = Number(volume.value);
-    if (audio.volume > 0 && audio.muted) { audio.muted = false; muteToggle.textContent = "♪"; }
-  });
-  audio.addEventListener("error", () => { musicStatus.textContent = "Audio unavailable — check the MP3 file"; });
-  audio.addEventListener("ended", () => { player.classList.remove("playing"); musicToggle.textContent = "▶"; });
-
-  // Countdown targets midnight IST because no reception time was supplied.
-  const target = new Date("2027-02-27T00:00:00+05:30").getTime();
-  function updateCountdown() {
-    const remaining = Math.max(0, target - Date.now());
-    $("days").textContent = String(Math.floor(remaining / 86400000));
-    $("hours").textContent = String(Math.floor((remaining % 86400000) / 3600000)).padStart(2, "0");
-    $("minutes").textContent = String(Math.floor((remaining % 3600000) / 60000)).padStart(2, "0");
-    $("seconds").textContent = String(Math.floor((remaining % 60000) / 1000)).padStart(2, "0");
-  }
-  updateCountdown(); window.setInterval(updateCountdown, 1000);
-
-  const navToggle = $("navToggle"), navLinks = $("navLinks");
-  navToggle.addEventListener("click", () => {
-    const open = navLinks.classList.toggle("open");
-    navToggle.setAttribute("aria-expanded", String(open));
-    navToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-  });
-  navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-    navLinks.classList.remove("open"); navToggle.setAttribute("aria-expanded", "false");
-  }));
-  const header = document.querySelector(".site-header"), backTop = $("backTop");
-  function onScroll() { header.classList.toggle("scrolled", window.scrollY > 40); backTop.classList.toggle("visible", window.scrollY > 600); }
-  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
-  backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if ("IntersectionObserver" in window && !reduceMotion) {
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add("in-view"); observer.unobserve(entry.target); }
-    }), { threshold: 0.12 });
-    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-  } else document.querySelectorAll(".reveal").forEach(el => el.classList.add("in-view"));
-
-  const lightbox = $("lightbox"), lightboxImage = $("lightboxImage");
-  document.querySelectorAll(".gallery-item").forEach(item => item.addEventListener("click", () => {
-    const img = item.querySelector("img"); lightboxImage.src = item.dataset.full; lightboxImage.alt = img.alt;
-    lightbox.hidden = false; document.body.classList.add("no-scroll"); $("lightboxClose").focus();
-  }));
-  function closeLightbox() { lightbox.hidden = true; lightboxImage.removeAttribute("src"); document.body.classList.remove("no-scroll"); }
-  $("lightboxClose").addEventListener("click", closeLightbox);
-  lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !lightbox.hidden) closeLightbox(); });
-})();
-
-// Scroll-controlled temple reveal and seven symbolic steps.
-(() => {
-  const track = document.getElementById("templeJourney");
-  const stage = document.getElementById("journeyStage");
-  if (!track || !stage) return;
-  const scenes = Array.from(stage.querySelectorAll("[data-journey-scene]"));
-  const steps = Array.from(stage.querySelectorAll(".journey-step"));
-  const progressFill = document.getElementById("journeyProgressFill");
-  const progressLabel = document.getElementById("journeyProgressLabel");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let rafPending = false;
-  function renderJourney() {
-    rafPending = false;
-    const bounds = track.getBoundingClientRect();
-    const distance = Math.max(1, track.offsetHeight - window.innerHeight);
-    const progress = Math.min(1, Math.max(0, -bounds.top / distance));
-    const phase = Math.min(3, Math.floor(progress * 4));
-    const phaseProgress = Math.min(1, Math.max(0, (progress - phase / 4) * 4));
-    stage.style.setProperty("--journey-progress", progress.toFixed(4));
-    stage.style.setProperty("--gopuram-scale", reducedMotion ? "1.035" : (1.035 + progress * 0.22).toFixed(3));
-    stage.style.setProperty("--gopuram-y", reducedMotion ? "0%" : String(-progress * 8) + "%");
-    const doorOpen = reducedMotion ? 0 : Math.min(1, progress / 0.13);
-    stage.style.setProperty("--door-left", String(-doorOpen * 112) + "%");
-    stage.style.setProperty("--door-right", String(doorOpen * 112) + "%");
-    scenes.forEach((scene, index) => {
-      const active = index === phase;
-      scene.classList.toggle("is-active", active);
-      scene.setAttribute("aria-hidden", String(!active));
-      scene.inert = !active;
-    });
-    if (phase === 1) {
-      steps.forEach((step, index) => step.classList.toggle("seen", phaseProgress >= (index + 0.12) / steps.length));
-    } else if (phase > 1) {
-      steps.forEach(step => step.classList.add("seen"));
+    if (audio.volume > 0 && audio.muted) {
+      audio.muted = false;
+      if (muteButton) muteButton.textContent = "♪";
     }
-    if (progressFill) progressFill.style.height = String(Math.round(progress * 100)) + "%";
-    if (progressLabel) progressLabel.textContent = String(phase + 1).padStart(2, "0") + " / 04";
+  });
+  if (audio) {
+    audio.addEventListener("error", () => {
+      if (playerStatus) playerStatus.textContent = "Audio unavailable";
+    });
+    audio.addEventListener("ended", pauseMusic);
   }
-  function scheduleRender() {
-    if (rafPending) return;
-    rafPending = true;
-    window.requestAnimationFrame(renderJourney);
+
+  // Mobile navigation opens as a compact full-screen list.
+  const menuToggle = byId("menuToggle");
+  const topNav = document.querySelector(".top-nav");
+  if (menuToggle && topNav) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = topNav.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    });
+    topNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      topNav.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }));
   }
-  window.addEventListener("scroll", scheduleRender, { passive: true });
-  window.addEventListener("resize", scheduleRender);
-  renderJourney();
+
+  // Editorial reveals and the fixed section tracker.
+  const revealNodes = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    revealNodes.forEach(node => revealObserver.observe(node));
+
+    const stepObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          stepObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3, rootMargin: "0px 0px -4% 0px" });
+    document.querySelectorAll(".year-step").forEach(node => stepObserver.observe(node));
+  } else {
+    revealNodes.forEach(node => node.classList.add("is-visible"));
+    document.querySelectorAll(".year-step").forEach(node => node.classList.add("is-visible"));
+  }
+
+  const chapterLinks = Array.from(document.querySelectorAll("[data-section-link]"));
+  const chapters = Array.from(document.querySelectorAll("[data-chapter]"));
+  if ("IntersectionObserver" in window) {
+    const chapterObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          chapterLinks.forEach(link => link.classList.toggle("active", link.dataset.sectionLink === id));
+          entry.target.classList.add("chapter-seen");
+        }
+      });
+    }, { threshold: 0.45 });
+    chapters.forEach(chapter => chapterObserver.observe(chapter));
+  }
+
+  // The gateway doors open as that chapter enters view.
+  const gateway = byId("gateway");
+  if (gateway && "IntersectionObserver" in window) {
+    const gatewayObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          gateway.classList.add("visible");
+          gatewayObserver.unobserve(gateway);
+        }
+      });
+    }, { threshold: 0.28 });
+    gatewayObserver.observe(gateway);
+  } else if (gateway) {
+    gateway.classList.add("visible");
+  }
+
+  // Smooth anchor navigation with reduced-motion support.
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", event => {
+      const target = document.querySelector(link.getAttribute("href"));
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    });
+  });
+
+  const header = byId("siteHeader");
+  const pageProgress = byId("pageProgress");
+  const heroImage = document.querySelector(".hero__image");
+  let scrollFrame = false;
+  function onScroll() {
+    if (scrollFrame) return;
+    scrollFrame = true;
+    window.requestAnimationFrame(() => {
+      const scrollTop = window.scrollY || 0;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, scrollTop / maxScroll);
+      if (pageProgress) pageProgress.style.width = (ratio * 100) + "%";
+      if (header) header.classList.toggle("scrolled", scrollTop > 35);
+      if (heroImage && !reduceMotion && scrollTop < window.innerHeight) {
+        heroImage.style.transform = "translate3d(0," + (scrollTop * 0.12) + "px,0) scale(1.04)";
+      }
+      scrollFrame = false;
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // If a visitor lands on a hash URL, close the welcome panel after the first entry choice.
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && topNav && topNav.classList.contains("is-open")) {
+      topNav.classList.remove("is-open");
+      if (menuToggle) menuToggle.setAttribute("aria-expanded", "false");
+    }
+  });
 })();
