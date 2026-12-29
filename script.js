@@ -101,6 +101,7 @@
   const steps = Array.from(stage.querySelectorAll(".journey-step"));
   const progressFill = document.getElementById("journeyProgressFill");
   const progressLabel = document.getElementById("journeyProgressLabel");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let rafPending = false;
   function renderJourney() {
     rafPending = false;
@@ -110,9 +111,9 @@
     const phase = Math.min(3, Math.floor(progress * 4));
     const phaseProgress = Math.min(1, Math.max(0, (progress - phase / 4) * 4));
     stage.style.setProperty("--journey-progress", progress.toFixed(4));
-    stage.style.setProperty("--gopuram-scale", (1.035 + progress * 0.22).toFixed(3));
-    stage.style.setProperty("--gopuram-y", String(-progress * 8) + "%");
-    const doorOpen = Math.min(1, progress / 0.13);
+    stage.style.setProperty("--gopuram-scale", reducedMotion ? "1.035" : (1.035 + progress * 0.22).toFixed(3));
+    stage.style.setProperty("--gopuram-y", reducedMotion ? "0%" : String(-progress * 8) + "%");
+    const doorOpen = reducedMotion ? 0 : Math.min(1, progress / 0.13);
     stage.style.setProperty("--door-left", String(-doorOpen * 112) + "%");
     stage.style.setProperty("--door-right", String(doorOpen * 112) + "%");
     scenes.forEach((scene, index) => {
