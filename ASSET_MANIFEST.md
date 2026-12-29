@@ -22,3 +22,6 @@ The inventory below describes the local project package. The media files themsel
 - styles.css — responsive styling
 - script.js — countdown, navigation, gallery, music controls
 - README.md — run and deployment notes
+
+## Riwaaz-inspired editorial redesign
+- `assets/temples/hero-gopuram.webp` — AI-generated 16:9 temple entrance background, 1440 × 810; to be added to the repository under this exact path.
