@@ -112,6 +112,9 @@
     stage.style.setProperty("--journey-progress", progress.toFixed(4));
     stage.style.setProperty("--gopuram-scale", (1.035 + progress * 0.22).toFixed(3));
     stage.style.setProperty("--gopuram-y", String(-progress * 8) + "%");
+    const doorOpen = Math.min(1, progress / 0.13);
+    stage.style.setProperty("--door-left", String(-doorOpen * 112) + "%");
+    stage.style.setProperty("--door-right", String(doorOpen * 112) + "%");
     scenes.forEach((scene, index) => {
       const active = index === phase;
       scene.classList.toggle("is-active", active);
