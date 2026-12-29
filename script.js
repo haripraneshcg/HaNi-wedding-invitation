@@ -224,4 +224,40 @@
       if (menuToggle) menuToggle.setAttribute("aria-expanded", "false");
     }
   });
+
+  // HaNi reception countdown: midnight IST at the start of 27 February 2027.
+  const countdownTarget = new Date("2027-02-27T00:00:00+05:30").getTime();
+  const countdownDays = byId("countdownDays");
+  const countdownHours = byId("countdownHours");
+  const countdownMinutes = byId("countdownMinutes");
+  const countdownSeconds = byId("countdownSeconds");
+  const countdownCaption = byId("countdownCaption");
+  const countdownCard = document.querySelector(".reception-countdown");
+
+  function updateReceptionCountdown() {
+    if (!countdownDays || !countdownHours || !countdownMinutes || !countdownSeconds) return;
+    const remaining = countdownTarget - Date.now();
+    if (remaining <= 0) {
+      countdownDays.textContent = "000";
+      countdownHours.textContent = "00";
+      countdownMinutes.textContent = "00";
+      countdownSeconds.textContent = "00";
+      if (countdownCaption) {
+        countdownCaption.textContent = "The day is here — we can't wait to celebrate with you.";
+      }
+      if (countdownCard) countdownCard.classList.add("is-today");
+      return;
+    }
+    const days = Math.floor(remaining / 86400000);
+    const hours = Math.floor((remaining % 86400000) / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+    countdownDays.textContent = String(days).padStart(3, "0");
+    countdownHours.textContent = String(hours).padStart(2, "0");
+    countdownMinutes.textContent = String(minutes).padStart(2, "0");
+    countdownSeconds.textContent = String(seconds).padStart(2, "0");
+  }
+  updateReceptionCountdown();
+  window.setInterval(updateReceptionCountdown, 1000);
+
 })();
