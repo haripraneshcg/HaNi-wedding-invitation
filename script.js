@@ -91,3 +91,47 @@
   lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !lightbox.hidden) closeLightbox(); });
 })();
+
+// Scroll-controlled temple reveal and seven symbolic steps.
+(() => {
+  const track = document.getElementById("templeJourney");
+  const stage = document.getElementById("journeyStage");
+  if (!track || !stage) return;
+  const scenes = Array.from(stage.querySelectorAll("[data-journey-scene]"));
+  const steps = Array.from(stage.querySelectorAll(".journey-step"));
+  const progressFill = document.getElementById("journeyProgressFill");
+  const progressLabel = document.getElementById("journeyProgressLabel");
+  let rafPending = false;
+  function renderJourney() {
+    rafPending = false;
+    const bounds = track.getBoundingClientRect();
+    const distance = Math.max(1, track.offsetHeight - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, -bounds.top / distance));
+    const phase = Math.min(3, Math.floor(progress * 4));
+    const phaseProgress = Math.min(1, Math.max(0, (progress - phase / 4) * 4));
+    stage.style.setProperty("--journey-progress", progress.toFixed(4));
+    stage.style.setProperty("--gopuram-scale", (1.035 + progress * 0.22).toFixed(3));
+    stage.style.setProperty("--gopuram-y", String(-progress * 8) + "%");
+    scenes.forEach((scene, index) => {
+      const active = index === phase;
+      scene.classList.toggle("is-active", active);
+      scene.setAttribute("aria-hidden", String(!active));
+      scene.inert = !active;
+    });
+    if (phase === 1) {
+      steps.forEach((step, index) => step.classList.toggle("seen", phaseProgress >= (index + 0.12) / steps.length));
+    } else if (phase > 1) {
+      steps.forEach(step => step.classList.add("seen"));
+    }
+    if (progressFill) progressFill.style.height = String(Math.round(progress * 100)) + "%";
+    if (progressLabel) progressLabel.textContent = String(phase + 1).padStart(2, "0") + " / 04";
+  }
+  function scheduleRender() {
+    if (rafPending) return;
+    rafPending = true;
+    window.requestAnimationFrame(renderJourney);
+  }
+  window.addEventListener("scroll", scheduleRender, { passive: true });
+  window.addEventListener("resize", scheduleRender);
+  renderJourney();
+})();
