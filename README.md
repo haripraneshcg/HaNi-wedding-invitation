@@ -1,42 +1,42 @@
 # HaNi — Hari Pranesh & Nishithraa
 
-A cinematic single-page wedding reception invitation built with HTML, CSS and vanilla JavaScript.
+A cinematic, editorial wedding reception invitation built with HTML, CSS and vanilla JavaScript.
 
 ## Event
 - Couple: Hari Pranesh & Nishithraa
 - Occasion: Wedding Reception
-- Date: 27 February 2027
+- Date: Saturday, 27 February 2027
 - Venue: Vel Arangam
 - Location: Namakkal, Tamil Nadu, India
 
-## Project files
-- index.html — invitation content and page structure
-- styles.css — responsive cinematic styling
-- script.js — countdown, navigation, gallery lightbox and music controls
-- ASSET_MANIFEST.md — local media inventory
-- ASSET_CREDITS.md — user-provided and AI-generated asset notes
-- AUDIO_LICENSES.md — audio source and permission record
+## Experience
+- Immersive gopuram hero with scroll-to-begin prompt
+- Editorial story chapters with full-screen photography
+- Temple gateway doors that open as the visitor reaches the section
+- Seven symbolic milestones for seven years together
+- Hanging brass-bell visual and blessing chapter
+- Reception details with Google Maps directions
+- Persistent chapter tracker, reading progress, responsive navigation and reveal-on-scroll
+- Flute soundtrack with visitor-controlled play, pause, mute and volume
 
-## Media status
-All 12 expected local media files (11 WebP images and one MP3) are present in the repository under assets/. The folder names and filenames match the paths used by the website.
+## Project files
+- index.html — invitation structure and copy
+- styles.css — responsive cinematic editorial styling
+- script.js — preloader, scroll reveals, chapter tracking, gateway and music controls
+- ASSET_MANIFEST.md — expected media inventory
+- ASSET_CREDITS.md — asset provenance
+- AUDIO_LICENSES.md — soundtrack source and permission note
 
 ## Run locally
-Open index.html in a modern browser. No build step is required.
+Open index.html in a modern browser. No build step is required. Keep the assets/ folder beside the HTML file.
 
 ## GitHub Pages
-To publish:
-1. Open repository Settings → Pages.
-2. Under Build and deployment, choose Deploy from a branch.
-3. Select branch main and folder /(root), then Save.
-4. Wait for deployment and inspect the published URL.
+The repository is configured to publish from branch main and folder /(root). The latest GitHub Pages build must complete successfully for each new commit.
 
 ## Rights and provenance
-- The four couple photographs were supplied by the user.
-- The landscapes and cultural visuals are AI-generated interpretations, not documentary photographs of named locations.
-- The selected flute MP3 was supplied by the user. The user states permission is confirmed, but the creator's licence and public redistribution terms have not been independently verified. Confirm those terms before public publication.
+- Couple photographs were supplied by the user.
+- Landscapes and cultural atmosphere visuals are AI-generated interpretations, not documentary photographs of named temples or real places.
+- The selected flute MP3 was supplied by the user. The user states permission is confirmed; the creator's licence and public redistribution terms have not been independently verified. Confirm those terms before public use.
 
-## Accessibility and behavior
-- Audio starts only after visitor interaction; sound is never forced on.
-- The countdown targets 00:00 India Standard Time on 27 February 2027 because no reception time was supplied.
-- Navigation and animations include reduced-motion handling.
-- Typography uses system serif and sans-serif fallbacks; there are no external font requests.
+## Asset note
+The redesigned hero uses `assets/temples/hero-gopuram.webp`. Add the file from the separate hero-asset ZIP if it is not yet present. Until then, the CSS falls back to the earlier temple image.
