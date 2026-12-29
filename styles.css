@@ -36,3 +36,24 @@
   .top-nav.is-open{position:absolute;top:var(--header-height);left:0;right:0;display:flex;flex-direction:column;align-items:flex-start;gap:19px;padding:24px 28px 28px;background:#14231cf7;border-bottom:1px solid #c5a16455;box-shadow:0 18px 35px #0004;z-index:65}
   .top-nav.is-open a{font-size:11px;letter-spacing:2px}
 }
+
+
+/* Reception countdown — matching the antique-gold invitation details. */
+.reception-countdown{margin:26px 0 28px;padding:18px 18px 15px;background:linear-gradient(135deg,#17251d,#23362a);border:1px solid #c5a16488;box-shadow:0 14px 30px #17251d14;position:relative}
+.reception-countdown:before{content:"";position:absolute;inset:6px;border:1px solid #c5a16435;pointer-events:none}
+.countdown-kicker{position:relative;margin:0 0 13px;text-align:center;color:#e4d0a8;font-size:8px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase}
+.countdown-grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.countdown-unit{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9px 4px 7px;border-right:1px solid #c5a16442}
+.countdown-unit:last-child{border-right:0}
+.countdown-unit strong{font:500 clamp(27px,3.5vw,40px)/1 var(--serif);font-variant-numeric:tabular-nums;color:#f3dfb6;letter-spacing:.5px}
+.countdown-unit span{margin-top:7px;color:#c9b890;font-size:7px;letter-spacing:1.6px;text-transform:uppercase}
+.countdown-caption{position:relative;text-align:center;color:#bfb295;font-size:8px;letter-spacing:.7px;margin:10px 0 0}
+.reception-countdown.is-today{background:linear-gradient(135deg,#203a2a,#304b35)}
+@media(max-width:700px){
+ .reception-countdown{margin:22px 0;padding:16px 12px 13px}
+ .countdown-grid{gap:3px}
+ .countdown-unit{padding:8px 2px 6px}
+ .countdown-unit strong{font-size:clamp(24px,7vw,34px)}
+ .countdown-unit span{font-size:6px;letter-spacing:1px}
+ .countdown-caption{font-size:7px}
+}
