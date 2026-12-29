@@ -1,0 +1,10 @@
+# Asset Credits
+
+## User-provided photographs
+Four couple photographs were supplied by the user and optimized into WebP files. No external photographer credit was supplied; add photographer/studio credit if required by the original agreement.
+
+## AI-generated imagery
+The Western Ghats-inspired sunrise background and cultural/atmospheric visuals were generated with OpenAI image generation during this project. They are conceptual AI imagery, not documentary photographs of named temples or real locations.
+
+## External stock photography
+No externally sourced stock photographs have been downloaded into this project.
