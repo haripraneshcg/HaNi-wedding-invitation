@@ -8,3 +8,6 @@ The Western Ghats-inspired sunrise background and cultural/atmospheric visuals w
 
 ## External stock photography
 No externally sourced stock photographs have been downloaded into this project.
+ 
+## Additional hero background
+- `assets/temples/hero-gopuram.webp` — AI-generated temple-gopuram scene created for the refreshed editorial hero. It is conceptual artwork, not a photograph of a specific historical temple.
