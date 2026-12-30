@@ -11,3 +11,9 @@ No externally sourced stock photographs have been downloaded into this project.
  
 ## Additional hero background
 - `assets/temples/hero-gopuram.webp` — AI-generated temple-gopuram scene created for the refreshed editorial hero. It is conceptual artwork, not a photograph of a specific historical temple.
+
+
+## HaNi V2 characters
+- `assets/characters/groom-walk.webp` — AI-generated stylized 2.5D groom illustration.
+- `assets/characters/bride-walk.webp` — AI-generated stylized bride illustration prepared for the opening scene.
+- `assets/decor/kolam.svg` — Original vector kolam artwork created for the V2 Muhurtham visual.
