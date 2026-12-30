@@ -627,3 +627,10 @@
  .hero-character .leg,.hero-character .limb{transform:none!important}
  .hero__content{transition:none!important}
 }
+
+/* Keep the hero's intro copy under scroll-driven opacity even after reveal observer fires. */
+.hero__content.reveal,
+.hero__content.reveal.is-visible{
+  opacity:var(--hero-copy-opacity,1)!important;
+  transition:opacity .2s linear!important;
+}
