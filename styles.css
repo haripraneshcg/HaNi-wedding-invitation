@@ -873,3 +873,18 @@
   .hero-bird,.hero-bird path,.hero-petals i,.hero-sun-glow{animation:none!important}
   .hero-couple-pose,.hero__content{transition:none!important}
 }
+
+.hero.motion-paused .hero-bird,
+.hero.motion-paused .hero-bird path,
+.hero.motion-paused .hero-petals i,
+.hero.motion-paused .hero-sun-glow{
+  animation-play-state:paused!important;
+}
+.hero-bird path{fill:#28251f!important;stroke:none!important}
+.hero-bird .bird-wing{transform-box:fill-box;transform-origin:50% 100%;animation:hani-bird-wing .72s ease-in-out infinite alternate}
+.hero-bird .bird-wing--right{animation-delay:-.2s}
+@keyframes hani-bird-wing{
+  from{transform:scaleY(.65) rotate(3deg)}
+  to{transform:scaleY(1.08) rotate(-2deg)}
+}
+.hero.motion-paused .hero-bird .bird-wing{animation-play-state:paused!important}

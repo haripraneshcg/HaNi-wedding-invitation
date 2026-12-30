@@ -142,6 +142,7 @@
     if (heroMotionToggle) {
       heroMotionToggle.addEventListener("click", () => {
         heroMotionPaused = !heroMotionPaused;
+        hero.classList.toggle("motion-paused", heroMotionPaused);
         if (!heroMotionPaused) scheduleHeroWalk();
         else hero.classList.remove("is-walking");
         scheduleHeroWalk();
