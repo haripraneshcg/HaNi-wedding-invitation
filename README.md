@@ -1,42 +1,37 @@
 # HaNi — Hari Pranesh & Nishithraa
 
-A cinematic, editorial wedding reception invitation built with HTML, CSS and vanilla JavaScript.
+A bilingual Tamil–English, cinematic wedding invitation built with HTML, CSS and vanilla JavaScript.
 
-## Event
-- Couple: Hari Pranesh & Nishithraa
-- Occasion: Wedding Reception
-- Date: Saturday, 27 February 2027
-- Venue: Vel Arangam
-- Location: Namakkal, Tamil Nadu, India
+## Events
+- Muhurtham: Friday, 26 February 2027 · 6:00 AM–7:30 AM IST · location to be shared
+- Wedding Reception: Saturday, 27 February 2027 · Vel Arangam, Namakkal, Tamil Nadu, India
 
-## Experience
-- Immersive gopuram hero with scroll-to-begin prompt
-- Editorial story chapters with full-screen photography
-- Temple gateway doors that open as the visitor reaches the section
-- Seven symbolic milestones for seven years together
-- Hanging brass-bell visual and blessing chapter
-- Reception details with Google Maps directions
-- Persistent chapter tracker, reading progress, responsive navigation and reveal-on-scroll
-- Flute soundtrack with visitor-controlled play, pause, mute and volume
+## V2 design direction
+- Compact dot-only section navigation; labels appear on hover/focus.
+- EN / தமிழ் language switch.
+- Opening temple scene with separate animated 2.5D bride and groom character layers.
+- Existing real couple photographs remain in the story and reception chapters, not as the opening hero.
+- Seven symbolic milestones for the seven-year journey.
+- Dedicated Muhurtham chapter with dawn atmosphere, CSS mandapam composition, kolam reveal, interactive decorative-detail cards, soft optional bell chime and a live 6:00 AM IST countdown.
+- Separate reception countdown, venue details and Google Maps link.
+- User-controlled flute playback; bell chime only plays after the visitor chooses music.
 
-## Project files
-- index.html — invitation structure and copy
-- styles.css — responsive cinematic editorial styling
-- script.js — preloader, scroll reveals, chapter tracking, gateway and music controls
-- ASSET_MANIFEST.md — expected media inventory
-- ASSET_CREDITS.md — asset provenance
-- AUDIO_LICENSES.md — soundtrack source and permission note
+## Development
+The V2 work is on branch `v2-development`. The stable live design remains on `main`, and the earlier restore point is `base-v1`.
 
-## Run locally
-Open index.html in a modern browser. No build step is required. Keep the assets/ folder beside the HTML file.
+## Required V2 asset upload
+Before previewing V2, upload the files from `HaNi-V2-new-assets.zip` into the root of the `v2-development` branch, preserving their paths:
+- `assets/characters/groom-walk.webp`
+- `assets/characters/bride-walk.webp`
+- `assets/decor/kolam.svg`
 
-## GitHub Pages
-The repository is configured to publish from branch main and folder /(root). The latest GitHub Pages build must complete successfully for each new commit.
+The old main branch and current live website are not changed by this development branch.
 
 ## Rights and provenance
 - Couple photographs were supplied by the user.
-- Landscapes and cultural atmosphere visuals are AI-generated interpretations, not documentary photographs of named temples or real places.
-- The selected flute MP3 was supplied by the user. The user states permission is confirmed; the creator's licence and public redistribution terms have not been independently verified. Confirm those terms before public use.
+- Landscape and cultural atmosphere images are AI-generated interpretations, not documentary photographs of named temples or real locations.
+- The separate 2.5D groom illustration and bride illustration are AI-generated design assets.
+- The selected flute MP3 was supplied by the user. The user states permission is confirmed; public redistribution terms have not been independently verified. Confirm those terms before public launch.
 
-## Asset note
-The redesigned hero uses `assets/temples/hero-gopuram.webp`. Add the file from the separate hero-asset ZIP if it is not yet present. Until then, the CSS falls back to the earlier temple image.
+## GitHub Pages
+The live site still publishes from `main`. After V2 is reviewed and approved, merge the completed V2 branch into `main` to publish it.
