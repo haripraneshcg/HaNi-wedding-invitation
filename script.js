@@ -45,9 +45,10 @@
     if (!hero) return;
 
     const scrollRange = Math.max(1, hero.offsetHeight - window.innerHeight);
+    const heroDocumentTop = hero.getBoundingClientRect().top + window.scrollY;
     const progress = reduceMotion
       ? 1
-      : Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / scrollRange));
+      : Math.min(1, Math.max(0, (window.scrollY - heroDocumentTop) / scrollRange));
     const isMobile = window.innerWidth <= 700;
     const startDistance = window.innerWidth * (isMobile ? 0.18 : 0.28);
     const walkOffset = startDistance * (1 - progress);
@@ -81,10 +82,23 @@
   if (hero) {
     window.addEventListener("scroll", scheduleHeroWalk, { passive: true });
     window.addEventListener("resize", scheduleHeroWalk);
+    // Defensive unlock for cached sessions where the welcome screen was already dismissed.
+    if (welcome && welcome.classList.contains("is-hidden")) {
+      document.body.classList.remove("no-scroll");
+      document.documentElement.style.overflowY = "auto";
+      document.body.style.overflowY = "visible";
+    }
+    window.addEventListener("wheel", () => {
+      if (welcome && welcome.classList.contains("is-hidden")) {
+        document.body.classList.remove("no-scroll");
+      }
+    }, { passive: true, once: true });
   }
   function closeWelcome() {
     if (welcome) welcome.classList.add("is-hidden");
-    document.body.classList.remove("no-scroll");
+    document.body.classList.remove("no-scroll", "is-loading");
+    document.documentElement.style.overflowY = "auto";
+    document.body.style.overflowY = "visible";
     beginHeroScene();
   }
 

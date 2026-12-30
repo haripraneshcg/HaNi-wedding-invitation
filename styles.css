@@ -267,3 +267,61 @@
   .hero-actor--bride{transform:translate3d(0.7vw,0,0)!important}
   .hero__content{opacity:0!important}
 }
+
+
+/* Landscape and scroll-flow correction for the pinned hero scene. */
+.hero{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:100%!important;
+  height:190svh!important;
+  min-height:190svh!important;
+  overflow:visible!important;
+  margin:0!important;
+  padding:0!important;
+  position:relative!important;
+}
+.hero__stage{
+  display:grid!important;
+  position:sticky!important;
+  top:0!important;
+  width:100vw!important;
+  max-width:none!important;
+  min-width:100vw!important;
+  height:100svh!important;
+  min-height:560px!important;
+  margin-left:calc(50% - 50vw)!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+  align-items:center!important;
+  justify-items:center!important;
+}
+.hero__image,.hero__shade,.hero-actors,.hero-petals{
+  width:100%!important;
+  max-width:none!important;
+  min-width:100%!important;
+  inset:0!important;
+}
+.hero__image{
+  background-position:center 52%,center 50%!important;
+  background-size:cover,cover!important;
+}
+.hero__content{
+  width:min(900px,84vw)!important;
+  max-width:900px!important;
+  margin-inline:auto!important;
+  box-sizing:border-box!important;
+}
+.hero-actors{position:absolute!important}
+.hero-actor{max-width:min(32vw,480px)!important}
+@media(max-width:700px){
+  .hero{height:180svh!important;min-height:180svh!important}
+  .hero__stage{width:100vw!important;min-width:100vw!important;height:100svh!important;margin-left:calc(50% - 50vw)!important}
+  .hero__content{width:96vw!important;max-width:96vw!important;padding:100px 10px 220px!important}
+  .hero-actor{max-width:48vw!important;height:min(44vh,420px)!important}
+}
+@media(max-width:390px){
+  .hero-actor{height:39vh!important;max-width:49vw!important}
+}
