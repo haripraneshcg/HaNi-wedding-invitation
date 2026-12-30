@@ -44,25 +44,39 @@
     heroWalkFrame = 0;
     if (!hero) return;
 
-    const scrollRange = Math.max(1, hero.offsetHeight - window.innerHeight);
+    const stage = hero.querySelector(".hero__stage");
+    const stageHeight = stage ? stage.clientHeight : window.innerHeight;
+    const scrollRange = Math.max(1, hero.offsetHeight - stageHeight);
     const heroDocumentTop = hero.getBoundingClientRect().top + window.scrollY;
-    const progress = reduceMotion
-      ? 1
-      : Math.min(1, Math.max(0, (window.scrollY - heroDocumentTop) / scrollRange));
+    // Reduced-motion preferences should disable decorative movement only.
+    // They must never force the couple to the final pose at page entry.
+    const progress = Math.min(1, Math.max(0, (window.scrollY - heroDocumentTop) / scrollRange));
     const isMobile = window.innerWidth <= 700;
-    const startDistance = window.innerWidth * (isMobile ? 0.18 : 0.28);
-    const walkOffset = startDistance * (1 - progress);
-    const walking = progress > 0.015 && progress < 0.985;
-    const gait = walking ? Math.sin(progress * Math.PI * 22) : 0;
-    const bob = gait * (isMobile ? 1.7 : 2.8);
-    const tilt = gait * 0.45;
-    const copyOpacity = Math.max(0, 1 - progress / 0.58);
+    const sceneWidth = stage ? stage.clientWidth : window.innerWidth;
+    const sceneHeight = stage ? stage.clientHeight : window.innerHeight;
+    const travel = sceneWidth * (isMobile ? 0.18 : 0.265);
+    const walking = !reduceMotion && progress > 0.015 && progress < 0.985;
+    const gait = walking ? Math.sin(progress * Math.PI * 14) : 0;
+    const bob = gait * (isMobile ? 1.5 : 2.5);
+    const tilt = gait * 0.42;
+    const copyOpacity = Math.max(0, 1 - progress / 0.6);
+    const sunRise = sceneHeight * 0.235 * progress;
+    const sunOpacity = 0.28 + progress * 0.72;
+    const raysOpacity = Math.pow(progress, 1.25) * 0.82;
+    const birdOpacity = 0.18 + progress * 0.74;
+    const walkScale = 1 + (progress > 0.94 ? (progress - 0.94) * 0.55 : 0);
 
-    hero.style.setProperty("--walk-offset", walkOffset.toFixed(1) + "px");
+    hero.style.setProperty("--groom-x", (travel * progress).toFixed(1) + "px");
+    hero.style.setProperty("--bride-x", (-travel * progress).toFixed(1) + "px");
     hero.style.setProperty("--walk-bob", bob.toFixed(2) + "px");
     hero.style.setProperty("--walk-tilt", tilt.toFixed(2) + "deg");
+    hero.style.setProperty("--walk-scale", walkScale.toFixed(3));
     hero.style.setProperty("--hero-copy-opacity", copyOpacity.toFixed(3));
     hero.style.setProperty("--walk-progress", progress.toFixed(3));
+    hero.style.setProperty("--sun-rise", sunRise.toFixed(1) + "px");
+    hero.style.setProperty("--sun-opacity", sunOpacity.toFixed(3));
+    hero.style.setProperty("--rays-opacity", raysOpacity.toFixed(3));
+    hero.style.setProperty("--bird-opacity", birdOpacity.toFixed(3));
     hero.classList.toggle("is-met", progress >= 0.985);
   }
 
@@ -82,18 +96,13 @@
   if (hero) {
     window.addEventListener("scroll", scheduleHeroWalk, { passive: true });
     window.addEventListener("resize", scheduleHeroWalk);
-    // Defensive unlock for cached sessions where the welcome screen was already dismissed.
     if (welcome && welcome.classList.contains("is-hidden")) {
       document.body.classList.remove("no-scroll");
       document.documentElement.style.overflowY = "auto";
       document.body.style.overflowY = "visible";
     }
-    window.addEventListener("wheel", () => {
-      if (welcome && welcome.classList.contains("is-hidden")) {
-        document.body.classList.remove("no-scroll");
-      }
-    }, { passive: true, once: true });
   }
+
   function closeWelcome() {
     if (welcome) welcome.classList.add("is-hidden");
     document.body.classList.remove("no-scroll", "is-loading");

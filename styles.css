@@ -325,3 +325,229 @@
 @media(max-width:390px){
   .hero-actor{height:39vh!important;max-width:49vw!important}
 }
+
+
+/* Final scroll choreography: distinct starting positions, a shared meeting point,
+   and a sunrise that brightens as the couple walks together. */
+.hero{
+  height:205svh!important;
+  min-height:205svh!important;
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:100%!important;
+  overflow:visible!important;
+  position:relative!important;
+  margin:0!important;
+  padding:0!important;
+}
+.hero__stage{
+  position:sticky!important;
+  top:0!important;
+  display:block!important;
+  width:100vw!important;
+  max-width:none!important;
+  min-width:100vw!important;
+  height:100svh!important;
+  min-height:560px!important;
+  margin-left:calc(50% - 50vw)!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+  background:#15251d!important;
+}
+.hero__image{
+  position:absolute!important;
+  z-index:0!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  background-position:center 52%,center 50%!important;
+  background-size:cover,cover!important;
+}
+.hero__shade{
+  position:absolute!important;
+  z-index:1!important;
+  inset:0!important;
+  width:100%!important;
+  background:
+    linear-gradient(90deg,#07130d8c,transparent 48%,#07130d8c),
+    linear-gradient(0deg,#07130db0,transparent 48%,#07130d42)!important;
+}
+.hero-sunrise{
+  position:absolute;
+  z-index:2;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  opacity:1;
+}
+.hero-sun-rays{
+  position:absolute;
+  left:50%;
+  top:4%;
+  width:min(125vw,1700px);
+  height:80%;
+  transform:translateX(-50%);
+  transform-origin:50% 75%;
+  opacity:var(--rays-opacity,0);
+  background:repeating-conic-gradient(from 174deg at 50% 78%,
+    transparent 0deg 8deg,
+    #ffe6ae24 9deg 10deg,
+    transparent 11deg 18deg);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 76%,#000 0%,#000 28%,transparent 74%);
+  mask-image:radial-gradient(ellipse at 50% 76%,#000 0%,#000 28%,transparent 74%);
+  filter:blur(3px);
+  transition:opacity .16s linear;
+}
+.hero-sun-glow{
+  position:absolute;
+  left:50%;
+  top:calc(63% - var(--sun-rise,0px));
+  width:min(52vw,760px);
+  aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  opacity:calc(var(--sun-opacity,.28) * .56);
+  background:radial-gradient(circle,#ffe6a6a8 0%,#ffd27b58 22%,#f5b95d1c 48%,transparent 70%);
+  filter:blur(12px);
+}
+.hero-sun{
+  position:absolute;
+  left:50%;
+  top:calc(63% - var(--sun-rise,0px));
+  width:clamp(72px,8.5vw,150px);
+  aspect-ratio:1;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  opacity:var(--sun-opacity,.28);
+  background:radial-gradient(circle at 38% 34%,#fff4cf 0%,#ffe19b 38%,#f4b958 72%,#df9141 100%);
+  box-shadow:0 0 25px 8px #f8ca7b75,0 0 95px 38px #f3bd6570;
+  transition:opacity .16s linear;
+}
+.hero-birds{
+  position:absolute;
+  z-index:3;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  opacity:var(--bird-opacity,.18);
+  transition:opacity .2s linear;
+}
+.hero-bird{
+  position:absolute;
+  left:-8%;
+  width:clamp(30px,4vw,60px);
+  height:auto;
+  fill:none;
+  stroke:#f7e5c3;
+  stroke-width:2.5;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  filter:drop-shadow(0 1px 4px #10170f70);
+  animation:hani-bird-flight 21s linear infinite;
+}
+.hero-bird--one{top:20%;animation-duration:23s;animation-delay:-5s}
+.hero-bird--two{top:29%;width:clamp(22px,2.8vw,42px);animation-duration:27s;animation-delay:-17s}
+.hero-bird--three{top:15%;width:clamp(25px,3.2vw,48px);animation-duration:25s;animation-delay:-11s}
+.hero-bird--four{top:36%;width:clamp(20px,2.5vw,38px);animation-duration:29s;animation-delay:-21s}
+@keyframes hani-bird-flight{
+  0%{transform:translate3d(0,0,0) scale(.72);opacity:0}
+  8%{opacity:.9}
+  78%{opacity:.8}
+  100%{transform:translate3d(120vw,-42px,0) scale(1.08);opacity:0}
+}
+.hero__content{
+  position:absolute!important;
+  z-index:6!important;
+  left:50%!important;
+  top:43%!important;
+  transform:translate(-50%,-50%)!important;
+  width:min(900px,84vw)!important;
+  max-width:900px!important;
+  margin:0!important;
+  padding:0 20px!important;
+  box-sizing:border-box!important;
+  opacity:var(--hero-copy-opacity,1);
+  transition:opacity .18s linear;
+}
+.hero-actors{
+  position:absolute!important;
+  z-index:5!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  overflow:hidden!important;
+  pointer-events:none!important;
+}
+.hero-actor{
+  position:absolute!important;
+  bottom:-2%!important;
+  top:auto!important;
+  width:auto!important;
+  height:min(61vh,620px)!important;
+  max-width:min(32vw,480px)!important;
+  object-fit:contain!important;
+  opacity:0;
+  transition:opacity .65s ease,filter .65s ease;
+  will-change:transform;
+}
+.hero.is-entered .hero-actor{opacity:1}
+.hero.is-entered .hero-actor--groom,
+.hero.is-entered .hero-actor--bride{
+  transform:translate3d(0,0,0)!important;
+}
+.hero.is-entered .hero-actor--groom{
+  left:6%!important;
+  right:auto!important;
+  transform:translate3d(var(--groom-x,0px),var(--walk-bob,0px),0) rotate(var(--walk-tilt,0deg)) scale(var(--walk-scale,1))!important;
+  transform-origin:bottom center!important;
+}
+.hero.is-entered .hero-actor--bride{
+  right:6%!important;
+  left:auto!important;
+  transform:translate3d(var(--bride-x,0px),var(--walk-bob,0px),0) rotate(calc(var(--walk-tilt,0deg) * -1)) scale(var(--walk-scale,1))!important;
+  transform-origin:bottom center!important;
+}
+.hero.is-met .hero-actor{
+  filter:drop-shadow(0 20px 35px #ffe5ab70);
+}
+.hero.is-met .hero-sun-rays{filter:blur(1px) brightness(1.18)}
+.hero.is-met .hero__content{opacity:0}
+.hero-petals{
+  position:absolute!important;
+  z-index:4!important;
+  inset:0!important;
+  width:100%!important;
+  pointer-events:none!important;
+  overflow:hidden!important;
+}
+@media(max-width:700px){
+  .hero{height:190svh!important;min-height:190svh!important}
+  .hero__stage{width:100vw!important;min-width:100vw!important;height:100svh!important;min-height:520px!important}
+  .hero__content{top:37%!important;width:94vw!important;max-width:94vw!important;padding:0 8px!important}
+  .hero-actor{height:min(44vh,410px)!important;max-width:46vw!important;bottom:0!important}
+  .hero.is-entered .hero-actor--groom{left:2.5%!important}
+  .hero.is-entered .hero-actor--bride{right:2.5%!important}
+  .hero-bird--one{top:18%}
+  .hero-bird--two{top:26%}
+  .hero-bird--three{top:13%}
+  .hero-bird--four{top:33%}
+}
+@media(max-width:390px){
+  .hero-actor{height:40vh!important;max-width:47vw!important}
+  .hero__content{top:34%!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-bird{animation:none!important;opacity:.45}
+  .hero-sun-rays,.hero-sun,.hero-sun-glow{transition:none!important}
+  .hero.is-entered .hero-actor--groom{
+    transform:translate3d(var(--groom-x,0px),0,0)!important;
+  }
+  .hero.is-entered .hero-actor--bride{
+    transform:translate3d(var(--bride-x,0px),0,0)!important;
+  }
+  .hero__content{transition:none!important}
+}
