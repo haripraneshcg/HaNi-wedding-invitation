@@ -551,3 +551,79 @@
   }
   .hero__content{transition:none!important}
 }
+
+
+/* HaNi illustrated couple: custom cartoon characters with scroll-timed limbs and turn. */
+.hero{
+  height:238svh!important;
+  min-height:238svh!important;
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:100%!important;
+  overflow:visible!important;
+  position:relative!important;
+}
+.hero__stage{
+  position:sticky!important;top:0!important;
+  display:block!important;width:100vw!important;max-width:none!important;min-width:100vw!important;
+  height:100svh!important;min-height:560px!important;
+  margin-left:calc(50% - 50vw)!important;padding:0!important;box-sizing:border-box!important;
+  overflow:hidden!important;isolation:isolate!important;
+}
+.hero__content{
+  position:absolute!important;z-index:6!important;left:50%!important;top:40%!important;
+  transform:translate(-50%,-50%)!important;width:min(900px,84vw)!important;max-width:900px!important;
+  margin:0!important;padding:0 20px!important;box-sizing:border-box!important;
+  opacity:var(--hero-copy-opacity,1);transition:opacity .2s linear;
+}
+.hero-actors{position:absolute!important;z-index:5!important;inset:0!important;width:100%!important;height:100%!important;overflow:visible!important;pointer-events:none!important}
+.hero-character{
+  position:absolute!important;bottom:-1%!important;top:auto!important;
+  width:clamp(145px,17.5vw,270px)!important;height:min(66vh,650px)!important;
+  opacity:0;transform-style:preserve-3d;
+  transition:opacity .6s ease,filter .6s ease;
+  will-change:transform;
+}
+.hero.is-entered .hero-character{opacity:1}
+.hero-character--groom{
+  left:6%!important;right:auto!important;
+  transform:translate3d(var(--groom-travel,0px),var(--walk-bob,0px),0) perspective(900px) rotateY(var(--groom-turn,26deg));
+  transform-origin:bottom center;
+}
+.hero-character--bride{
+  right:6%!important;left:auto!important;
+  transform:translate3d(var(--bride-travel,0px),var(--walk-bob,0px),0) perspective(900px) rotateY(var(--bride-turn,-26deg));
+  transform-origin:bottom center;
+}
+.hero-character__art{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 18px 17px #0b100b55)}
+.hero-character .leg{transform-box:fill-box;transform-origin:50% 8%}
+.hero-character .leg--front{transform:rotate(var(--leg-front,0deg))}
+.hero-character .leg--rear{transform:rotate(var(--leg-rear,0deg))}
+.hero-character .arm--front{transform-box:fill-box;transform-origin:12% 10%;transform:rotate(var(--groom-arm,0deg))}
+.hero-character--bride .arm--front{transform:rotate(var(--bride-arm,0deg))}
+.hero-character .arm--rear{transform-box:fill-box;transform-origin:12% 10%;transform:rotate(calc(var(--groom-arm,0deg) * -1))}
+.hero-character--bride .arm--rear{transform:rotate(calc(var(--bride-arm,0deg) * -1))}
+.hero.is-met .hero-character__art{filter:drop-shadow(0 20px 31px #ffe8b470)}
+.hero.is-met .hero__content{opacity:0}
+.hero.is-met .hero-sun-rays{filter:blur(1px) brightness(1.18)}
+.hero-sun-rays{z-index:2}
+.hero-birds{z-index:3}
+@media(max-width:700px){
+ .hero{height:220svh!important;min-height:220svh!important}
+ .hero__stage{width:100vw!important;min-width:100vw!important;height:100svh!important;min-height:520px!important}
+ .hero__content{top:35%!important;width:94vw!important;max-width:94vw!important;padding:0 8px!important}
+ .hero-character{width:clamp(122px,30vw,190px)!important;height:min(47vh,430px)!important;bottom:0!important}
+ .hero-character--groom{left:2%!important}
+ .hero-character--bride{right:2%!important}
+}
+@media(max-width:390px){
+ .hero-character{width:31vw!important;height:41vh!important}
+ .hero__content{top:32%!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-bird{animation:none!important;opacity:.35}
+ .hero-character{transition:none!important}
+ .hero-character .leg,.hero-character .limb{transform:none!important}
+ .hero__content{transition:none!important}
+}

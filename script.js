@@ -40,6 +40,13 @@
   else window.addEventListener("load", finishLoading, { once: true });
 
   let heroWalkFrame = 0;
+  let heroPauseTimer = null;
+  let heroPauseDone = false;
+
+  function clamp01(value) {
+    return Math.min(1, Math.max(0, value));
+  }
+
   function updateHeroWalk() {
     heroWalkFrame = 0;
     if (!hero) return;
@@ -48,36 +55,59 @@
     const stageHeight = stage ? stage.clientHeight : window.innerHeight;
     const scrollRange = Math.max(1, hero.offsetHeight - stageHeight);
     const heroDocumentTop = hero.getBoundingClientRect().top + window.scrollY;
-    // Reduced-motion preferences should disable decorative movement only.
-    // They must never force the couple to the final pose at page entry.
-    const progress = Math.min(1, Math.max(0, (window.scrollY - heroDocumentTop) / scrollRange));
+    const progress = clamp01((window.scrollY - heroDocumentTop) / scrollRange);
     const isMobile = window.innerWidth <= 700;
     const sceneWidth = stage ? stage.clientWidth : window.innerWidth;
     const sceneHeight = stage ? stage.clientHeight : window.innerHeight;
-    const travel = sceneWidth * (isMobile ? 0.18 : 0.265);
-    const walking = !reduceMotion && progress > 0.015 && progress < 0.985;
-    const gait = walking ? Math.sin(progress * Math.PI * 14) : 0;
-    const bob = gait * (isMobile ? 1.5 : 2.5);
-    const tilt = gait * 0.42;
-    const copyOpacity = Math.max(0, 1 - progress / 0.6);
-    const sunRise = sceneHeight * 0.235 * progress;
-    const sunOpacity = 0.28 + progress * 0.72;
-    const raysOpacity = Math.pow(progress, 1.25) * 0.82;
-    const birdOpacity = 0.18 + progress * 0.74;
-    const walkScale = 1 + (progress > 0.94 ? (progress - 0.94) * 0.55 : 0);
 
-    hero.style.setProperty("--groom-x", (travel * progress).toFixed(1) + "px");
-    hero.style.setProperty("--bride-x", (-travel * progress).toFixed(1) + "px");
+    // Walk from the edges (0–72%), turn toward the viewer (72–87%),
+    // then hold the together pose (87–100%) before the next section arrives.
+    const walkPhase = clamp01(progress / 0.72);
+    const turnPhase = clamp01((progress - 0.72) / 0.15);
+    const holdPhase = clamp01((progress - 0.87) / 0.13);
+    const walking = !reduceMotion && progress > 0.008 && progress < 0.72;
+    const gait = walking ? Math.sin(progress * Math.PI * 14) : 0;
+    const travel = sceneWidth * (isMobile ? 0.30 : 0.32) * walkPhase;
+    const walkWeight = walking ? (1 - clamp01((progress - 0.63) / 0.09)) : 0;
+    const armSwing = gait * 20 * walkWeight;
+    const legSwing = gait * 23 * walkWeight;
+    const bob = gait * (isMobile ? 1.2 : 2.2) * walkWeight;
+    const turn = turnPhase * 1;
+    const copyOpacity = clamp01(1 - progress / 0.48);
+    const sunRise = sceneHeight * 0.23 * progress;
+    const sunOpacity = 0.26 + progress * 0.74;
+    const raysOpacity = Math.pow(progress, 1.18) * 0.86;
+    const birdOpacity = 0.22 + progress * 0.72;
+
+    hero.style.setProperty("--groom-travel", travel.toFixed(1) + "px");
+    hero.style.setProperty("--bride-travel", (-travel).toFixed(1) + "px");
     hero.style.setProperty("--walk-bob", bob.toFixed(2) + "px");
-    hero.style.setProperty("--walk-tilt", tilt.toFixed(2) + "deg");
-    hero.style.setProperty("--walk-scale", walkScale.toFixed(3));
-    hero.style.setProperty("--hero-copy-opacity", copyOpacity.toFixed(3));
+    hero.style.setProperty("--groom-arm", armSwing.toFixed(2) + "deg");
+    hero.style.setProperty("--bride-arm", (-armSwing).toFixed(2) + "deg");
+    hero.style.setProperty("--leg-front", legSwing.toFixed(2) + "deg");
+    hero.style.setProperty("--leg-rear", (-legSwing).toFixed(2) + "deg");
+    hero.style.setProperty("--groom-turn", (26 * (1 - turn)).toFixed(2) + "deg");
+    hero.style.setProperty("--bride-turn", (-26 * (1 - turn)).toFixed(2) + "deg");
     hero.style.setProperty("--walk-progress", progress.toFixed(3));
+    hero.style.setProperty("--turn-progress", turn.toFixed(3));
+    hero.style.setProperty("--hold-progress", holdPhase.toFixed(3));
+    hero.style.setProperty("--hero-copy-opacity", copyOpacity.toFixed(3));
     hero.style.setProperty("--sun-rise", sunRise.toFixed(1) + "px");
     hero.style.setProperty("--sun-opacity", sunOpacity.toFixed(3));
     hero.style.setProperty("--rays-opacity", raysOpacity.toFixed(3));
     hero.style.setProperty("--bird-opacity", birdOpacity.toFixed(3));
-    hero.classList.toggle("is-met", progress >= 0.985);
+    hero.classList.toggle("is-entered", true);
+    hero.classList.toggle("is-walking", walking);
+    hero.classList.toggle("is-met", progress >= 0.87);
+
+    if (progress >= 1 && !heroPauseDone) {
+      heroPauseDone = true;
+      hero.classList.add("is-paused-together");
+    }
+    if (progress < 1) {
+      heroPauseDone = false;
+      hero.classList.remove("is-paused-together");
+    }
   }
 
   function scheduleHeroWalk() {
