@@ -4,17 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17251d">
-  <meta name="description" content="Hari Pranesh & Nishithraa invite you to celebrate their wedding reception on 27 February 2027 at Vel Arangam, Namakkal.">
-  <title>HaNi — Hari Pranesh & Nishithraa</title>
+  <meta name="description" content="Hari Pranesh and Nishithraa — a seven-year journey, a Muhurtham and a wedding reception in Namakkal.">
+  <title>HaNi — Hari Pranesh &amp; Nishithraa</title>
   <link rel="preload" as="image" href="assets/temples/hero-gopuram.webp">
+  <link rel="preload" as="image" href="assets/characters/groom-walk.webp">
+  <link rel="preload" as="image" href="assets/characters/bride-walk.webp">
   <link rel="stylesheet" href="styles.css">
   <script defer src="script.js"></script>
 </head>
 <body class="is-loading no-scroll">
   <div class="preloader" id="preloader" aria-label="Preparing your invitation">
     <div class="preloader__inner">
-      <span class="preloader__mark">H<span>&amp;</span>N</span>
-      <p>Preparing your journey</p>
+      <span class="preloader__mark">HaNi</span>
+      <p data-en="Preparing your journey" data-ta="உங்கள் பயணத்தைத் தயாரிக்கிறோம்">Preparing your journey</p>
       <div class="preloader__track"><i id="loadProgress"></i></div>
       <span class="preloader__percent" id="loadPercent">00%</span>
     </div>
@@ -23,15 +25,15 @@
   <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
     <div class="welcome__veil"></div>
     <div class="welcome__content">
-      <p class="eyebrow eyebrow--light">A celebration of love &amp; togetherness</p>
+      <p class="eyebrow eyebrow--light" data-en="A celebration of love &amp; togetherness" data-ta="அன்பும் ஒற்றுமையும் கொண்டாட்டம்">A celebration of love &amp; togetherness</p>
       <span class="welcome__monogram">H <i>&amp;</i> N</span>
-      <h1 id="welcomeTitle">A journey<br><em>begins here.</em></h1>
-      <p>Seven years in the making.<br>A new beginning to celebrate with you.</p>
+      <h1 id="welcomeTitle"><span data-en="A journey" data-ta="ஒரு பயணம்">A journey</span><br><em data-en="begins here." data-ta="இங்கே தொடங்குகிறது.">begins here.</em></h1>
+      <p data-en="Seven years in the making. A new beginning to celebrate with you." data-ta="ஏழு ஆண்டுகளின் அன்புப் பயணம். எங்களின் புதிய தொடக்கத்தை உங்களுடன் கொண்டாட விரும்புகிறோம்.">Seven years in the making. A new beginning to celebrate with you.</p>
       <div class="welcome__buttons">
-        <button class="button button--gold" id="enterMusic">Enter with flute</button>
-        <button class="button button--outline" id="enterSilent">Enter quietly</button>
+        <button class="button button--gold" id="enterMusic"><span data-en="Enter with flute" data-ta="புல்லாங்குழல் இசையுடன் நுழையுங்கள்">Enter with flute</span></button>
+        <button class="button button--outline" id="enterSilent"><span data-en="Enter quietly" data-ta="அமைதியாக நுழையுங்கள்">Enter quietly</span></button>
       </div>
-      <span class="welcome__note">Music begins only when you choose.</span>
+      <span class="welcome__note" data-en="Music begins only when you choose." data-ta="நீங்கள் தேர்வு செய்தால் மட்டுமே இசை தொடங்கும்.">Music begins only when you choose.</span>
     </div>
   </div>
 
@@ -39,22 +41,24 @@
   <header class="site-header" id="siteHeader">
     <a class="brand" href="#home" aria-label="HaNi home">HaNi<span>✳</span></a>
     <nav class="top-nav" aria-label="Main navigation">
-      <a href="#story">Our story</a>
-      <a href="#seven-years">Seven years</a>
-      <a href="#blessings">The blessings</a>
-      <a href="#invitation">Reception</a>
+      <a href="#story"><span data-en="Our story" data-ta="எங்கள் கதை">Our story</span></a>
+      <a href="#seven-years"><span data-en="Seven years" data-ta="ஏழு ஆண்டுகள்">Seven years</span></a>
+      <a href="#muhurtham"><span data-en="Muhurtham" data-ta="முகூர்த்தம்">Muhurtham</span></a>
+      <a href="#invitation"><span data-en="Reception" data-ta="வரவேற்பு">Reception</span></a>
     </nav>
-    <button class="header-music" id="headerMusic" aria-label="Play music"><span class="music-glyph">♫</span><span id="headerMusicLabel">Play music</span></button>
-    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+    <div class="header-actions">
+      <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch to Tamil">தமிழ்</button>
+      <button class="header-music" id="headerMusic" aria-label="Play music"><span class="music-glyph">♫</span><span id="headerMusicLabel" data-en="Play music" data-ta="இசையை இயக்கவும்">Play music</span></button>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+    </div>
   </header>
 
   <nav class="side-progress" aria-label="Invitation sections">
-    <a href="#home" data-section-link="home" class="active"><span>01</span><i></i><b>Home</b></a>
-    <a href="#story" data-section-link="story"><span>02</span><i></i><b>Our story</b></a>
-    <a href="#everyday" data-section-link="everyday"><span>03</span><i></i><b>The little things</b></a>
-    <a href="#seven-years" data-section-link="seven-years"><span>04</span><i></i><b>Seven years</b></a>
-    <a href="#blessings" data-section-link="blessings"><span>05</span><i></i><b>Blessings</b></a>
-    <a href="#invitation" data-section-link="invitation"><span>06</span><i></i><b>Invitation</b></a>
+    <a href="#home" data-section-link="home" data-label-en="Home" data-label-ta="முகப்பு" aria-label="Home" class="active"><i></i><b>Home</b></a>
+    <a href="#story" data-section-link="story" data-label-en="Our story" data-label-ta="எங்கள் கதை" aria-label="Our story"><i></i><b>Our story</b></a>
+    <a href="#seven-years" data-section-link="seven-years" data-label-en="Seven years" data-label-ta="ஏழு ஆண்டுகள்" aria-label="Seven years"><i></i><b>Seven years</b></a>
+    <a href="#muhurtham" data-section-link="muhurtham" data-label-en="Muhurtham" data-label-ta="முகூர்த்தம்" aria-label="Muhurtham"><i></i><b>Muhurtham</b></a>
+    <a href="#invitation" data-section-link="invitation" data-label-en="Reception" data-label-ta="வரவேற்பு" aria-label="Reception"><i></i><b>Reception</b></a>
   </nav>
 
   <main>
@@ -63,50 +67,55 @@
       <div class="hero__shade"></div>
       <div class="hero__ornament hero__ornament--top">✳</div>
       <div class="hero__content reveal">
-        <p class="hero__kicker">Stone. Light. A story that grew.</p>
+        <p class="hero__kicker" data-en="Stone. Light. A story that grew." data-ta="கல். ஒளி. மலர்ந்த ஒரு காதல் கதை.">Stone. Light. A story that grew.</p>
         <p class="hero__brand">HaNi</p>
-        <p class="hero__names">HARI PRANESH <span>&amp;</span> NISHITHRAA</p>
+        <p class="hero__names"><span data-en="HARI PRANESH" data-ta="ஹரி பிரணேஷ்">HARI PRANESH</span> <span>&amp;</span> <span data-en="NISHITHRAA" data-ta="நிஷித்ரா">NISHITHRAA</span></p>
         <div class="gold-divider"><i></i><span>✧</span><i></i></div>
-        <p class="hero__occasion">Wedding Reception</p>
-        <p class="hero__date">27 February 2027 <span>·</span> Namakkal, Tamil Nadu</p>
-        <a class="scroll-invite" href="#story"><span class="scroll-invite__circle">↓</span><span>Scroll to unfold</span></a>
+        <p class="hero__occasion" data-en="A journey of seven years" data-ta="ஏழு ஆண்டுகளின் அன்புப் பயணம்">A journey of seven years</p>
+        <p class="hero__date" data-en="Wedding celebration · February 2027" data-ta="திருமணக் கொண்டாட்டம் · பிப்ரவரி 2027">Wedding celebration · February 2027</p>
+        <a class="scroll-invite" href="#story"><span class="scroll-invite__circle">↓</span><span data-en="Scroll to unfold" data-ta="எங்கள் கதையைத் தொடருங்கள்">Scroll to unfold</span></a>
       </div>
-      <span class="hero__side-note">A seven-year journey of love</span>
-      <span class="hero__bottom-note">WITH THE BLESSINGS OF OUR FAMILIES</span>
+      <div class="hero-actors" aria-hidden="true">
+        <img class="hero-actor hero-actor--groom" src="assets/characters/groom-walk.webp" alt="" fetchpriority="high">
+        <img class="hero-actor hero-actor--bride" src="assets/characters/bride-walk.webp" alt="" fetchpriority="high">
+      </div>
+      <span class="hero__side-note" data-en="A seven-year journey of love" data-ta="ஏழு ஆண்டுகள் நீண்ட அன்புப் பயணம்">A seven-year journey of love</span>
+      <span class="hero__bottom-note" data-en="WITH THE BLESSINGS OF OUR FAMILIES" data-ta="எங்கள் குடும்பத்தினரின் ஆசீர்வாதங்களுடன்">WITH THE BLESSINGS OF OUR FAMILIES</span>
+      <div class="hero-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </section>
 
     <section class="story chapter light-chapter" id="story" data-chapter>
       <div class="story__visual reveal">
         <div class="story__image-wrap">
           <img src="assets/photos/couple-ring-moment.webp" alt="Hari Pranesh and Nishithraa sharing a tender ring moment" loading="lazy">
-          <span class="image-index">A MOMENT TO REMEMBER · 01</span>
+          <span class="image-index" data-en="A MOMENT TO REMEMBER · 01" data-ta="நினைவில் நிற்கும் தருணம் · 01">A MOMENT TO REMEMBER · 01</span>
         </div>
-        <span class="story__vertical">TWO HEARTS · ONE JOURNEY</span>
+        <span class="story__vertical" data-en="TWO HEARTS · ONE JOURNEY" data-ta="இரு இதயங்கள் · ஒரு பயணம்">TWO HEARTS · ONE JOURNEY</span>
       </div>
       <div class="story__copy reveal">
-        <p class="eyebrow">In the quiet, we found our answer</p>
-        <h2>Some journeys<br>feel like <em>prayer.</em></h2>
+        <p class="eyebrow" data-en="In the quiet, we found our answer" data-ta="அமைதியான தருணங்களில் எங்கள் பதிலை கண்டோம்">In the quiet, we found our answer</p>
+        <h2><span data-en="Some journeys" data-ta="சில பயணங்கள்">Some journeys</span><br><em data-en="feel like prayer." data-ta="ஒரு பிரார்த்தனை போல.">feel like prayer.</em></h2>
         <div class="gold-divider gold-divider--left"><i></i><span>✧</span><i></i></div>
-        <p class="editorial-copy">Seven years of shared laughter, lessons, small promises and steadfast love have brought us to this beautiful beginning.</p>
-        <p class="editorial-copy">With grateful hearts and our families’ blessings, we take our first steps towards forever.</p>
+        <p class="editorial-copy" data-en="Seven years of shared laughter, lessons, small promises and steadfast love have brought us to this beautiful beginning." data-ta="ஏழு ஆண்டுகளாகப் பகிர்ந்த சிரிப்புகள், பாடங்கள், சிறிய வாக்குறுதிகள், உறுதியான அன்பு — இவை எங்களை இந்த அழகான தொடக்கத்திற்குக் கொண்டு வந்துள்ளன.">Seven years of shared laughter, lessons, small promises and steadfast love have brought us to this beautiful beginning.</p>
+        <p class="editorial-copy" data-en="With grateful hearts and our families’ blessings, we take our first steps towards forever." data-ta="நன்றியுள்ள இதயங்களுடனும் குடும்பத்தினரின் ஆசீர்வாதங்களுடனும், என்றென்றும் தொடரும் வாழ்வை நோக்கி முதல் அடியை எடுத்து வைக்கிறோம்.">With grateful hearts and our families’ blessings, we take our first steps towards forever.</p>
         <p class="signature">Hari Pranesh <span>&amp;</span> Nishithraa</p>
       </div>
-      <span class="chapter-number">01 <i>/</i> 06</span>
+      <span class="chapter-number">01 <i>/</i> 08</span>
     </section>
 
     <section class="everyday chapter" id="everyday" data-chapter>
       <div class="everyday__image"></div>
       <div class="everyday__overlay"></div>
       <div class="everyday__copy reveal">
-        <p class="eyebrow eyebrow--light">A little light. A lifetime of love.</p>
-        <h2>Every ordinary day.<br><em>With you.</em></h2>
-        <p>The morning chai. The long way home.<br>Small things that became our everything.</p>
-        <span class="everyday__caption">THE BEAUTY OF THE EVERYDAY</span>
+        <p class="eyebrow eyebrow--light" data-en="A little light. A lifetime of love." data-ta="சிறு ஒளி. வாழ்நாள் முழுதும் அன்பு.">A little light. A lifetime of love.</p>
+        <h2><span data-en="Every ordinary day." data-ta="ஒவ்வொரு சாதாரண நாளும்.">Every ordinary day.</span><br><em data-en="With you." data-ta="உன்னுடன்.">With you.</em></h2>
+        <p data-en="The morning chai. The long way home. Small things that became our everything." data-ta="காலை தேநீர். நீண்ட வழிப் பயணம். எங்களுக்குள் எல்லாமாக மாறிய சிறிய தருணங்கள்.">The morning chai. The long way home. Small things that became our everything.</p>
+        <span class="everyday__caption" data-en="THE BEAUTY OF THE EVERYDAY" data-ta="அன்றாட வாழ்வின் அழகு">THE BEAUTY OF THE EVERYDAY</span>
       </div>
       <div class="everyday__portrait reveal">
         <img src="assets/photos/couple-black-white-portrait.webp" alt="A black-and-white close moment of the couple" loading="lazy">
       </div>
-      <span class="chapter-number chapter-number--light">02 <i>/</i> 06</span>
+      <span class="chapter-number chapter-number--light">02 <i>/</i> 08</span>
     </section>
 
     <section class="gateway chapter" id="gateway" data-chapter>
@@ -114,35 +123,112 @@
       <div class="gateway__door gateway__door--left"></div>
       <div class="gateway__door gateway__door--right"></div>
       <div class="gateway__content reveal">
-        <p class="eyebrow eyebrow--light">From one chapter to the next</p>
-        <h2>Through every season,<br><em>towards forever.</em></h2>
-        <p>One step at a time. One year at a time.<br>Always choosing to walk together.</p>
-        <a href="#seven-years" class="gateway__link">Continue our story <span>↓</span></a>
+        <p class="eyebrow eyebrow--light" data-en="From one chapter to the next" data-ta="ஒரு அத்தியாயத்திலிருந்து அடுத்ததற்கு">From one chapter to the next</p>
+        <h2><span data-en="Through every season," data-ta="எல்லா காலங்களிலும்,">Through every season,</span><br><em data-en="towards forever." data-ta="என்றென்றும் ஒன்றாக.">towards forever.</em></h2>
+        <p data-en="One step at a time. One year at a time. Always choosing to walk together." data-ta="ஒவ்வொரு அடியாக. ஒவ்வொரு ஆண்டாக. எப்போதும் இணைந்து நடக்கத் தேர்ந்தெடுத்து.">One step at a time. One year at a time. Always choosing to walk together.</p>
+        <a href="#seven-years" class="gateway__link"><span data-en="Continue our story" data-ta="எங்கள் கதையைத் தொடருங்கள்">Continue our story</span> <span>↓</span></a>
       </div>
-      <span class="chapter-number chapter-number--light">03 <i>/</i> 06</span>
+      <span class="chapter-number chapter-number--light">03 <i>/</i> 08</span>
     </section>
 
     <section class="seven-years chapter" id="seven-years" data-chapter>
       <div class="seven-years__backdrop"></div>
       <div class="seven-years__inner">
         <div class="seven-years__intro reveal">
-          <p class="eyebrow eyebrow--light">Two hearts · Seven chapters</p>
-          <h2>Seven years.<br><em>A thousand memories.</em></h2>
-          <p>Seven symbolic steps for the journey that brought us here — from the first hello to a lifetime together.</p>
+          <p class="eyebrow eyebrow--light" data-en="Two hearts · Seven chapters" data-ta="இரு இதயங்கள் · ஏழு அத்தியாயங்கள்">Two hearts · Seven chapters</p>
+          <h2><span data-en="Seven years." data-ta="ஏழு ஆண்டுகள்.">Seven years.</span><br><em data-en="A thousand memories." data-ta="ஆயிரம் நினைவுகள்.">A thousand memories.</em></h2>
+          <p data-en="Seven symbolic steps for the journey that brought us here — from the first hello to a lifetime together." data-ta="முதல் சந்திப்பிலிருந்து வாழ்நாள் முழுவதும் இணைந்திருக்கும் வரை — எங்களை இங்கே கொண்டு வந்த ஏழு அடையாளப் படிகள்.">Seven symbolic steps for the journey that brought us here — from the first hello to a lifetime together.</p>
           <div class="gold-divider gold-divider--left"><i></i><span>✧</span><i></i></div>
-          <span class="seven-years__aside">A JOURNEY BUILT TOGETHER</span>
+          <span class="seven-years__aside" data-en="A JOURNEY BUILT TOGETHER" data-ta="இணைந்து கட்டிய பயணம்">A JOURNEY BUILT TOGETHER</span>
         </div>
         <ol class="year-steps">
-          <li class="year-step"><span class="year-step__number">01</span><span class="year-step__name">The first hello</span><span class="year-step__note">Where it all began</span><i>✧</i></li>
-          <li class="year-step"><span class="year-step__number">02</span><span class="year-step__name">Friendship deepened</span><span class="year-step__note">A bond became home</span><i>✧</i></li>
-          <li class="year-step"><span class="year-step__number">03</span><span class="year-step__name">Trust took root</span><span class="year-step__note">Learning to lean on us</span><i>✧</i></li>
-          <li class="year-step"><span class="year-step__number">04</span><span class="year-step__name">Growing side by side</span><span class="year-step__note">Making room for dreams</span><i>✧</i></li>
-          <li class="year-step"><span class="year-step__number">05</span><span class="year-step__name">Through every season</span><span class="year-step__note">Choosing one another</span><i>✧</i></li>
-          <li class="year-step"><span class="year-step__number">06</span><span class="year-step__name">Stronger than ever</span><span class="year-step__note">A love that keeps growing</span><i>✧</i></li>
-          <li class="year-step"><span class="year-step__number">07</span><span class="year-step__name">Forever, together</span><span class="year-step__note">The next chapter begins</span><i>✧</i></li>
+          <li class="year-step"><span class="year-step__number">01</span><span class="year-step__name" data-en="The first hello" data-ta="முதல் சந்திப்பு">The first hello</span><span class="year-step__note" data-en="Where it all began" data-ta="எல்லாம் தொடங்கிய இடம்">Where it all began</span><i>✧</i></li>
+          <li class="year-step"><span class="year-step__number">02</span><span class="year-step__name" data-en="Friendship deepened" data-ta="ஆழமான நட்பு">Friendship deepened</span><span class="year-step__note" data-en="A bond became home" data-ta="ஒரு பந்தம் இல்லமானது">A bond became home</span><i>✧</i></li>
+          <li class="year-step"><span class="year-step__number">03</span><span class="year-step__name" data-en="Trust took root" data-ta="நம்பிக்கை வேரூன்றியது">Trust took root</span><span class="year-step__note" data-en="Learning to lean on us" data-ta="ஒருவரை ஒருவர் நம்பக் கற்றோம்">Learning to lean on us</span><i>✧</i></li>
+          <li class="year-step"><span class="year-step__number">04</span><span class="year-step__name" data-en="Growing side by side" data-ta="இணைந்து வளர்ந்தோம்">Growing side by side</span><span class="year-step__note" data-en="Making room for dreams" data-ta="கனவுகளுக்கு இடமளித்தோம்">Making room for dreams</span><i>✧</i></li>
+          <li class="year-step"><span class="year-step__number">05</span><span class="year-step__name" data-en="Through every season" data-ta="எல்லா காலங்களிலும் ஒன்றாக">Through every season</span><span class="year-step__note" data-en="Choosing one another" data-ta="ஒருவரை ஒருவர் தேர்ந்தெடுத்தோம்">Choosing one another</span><i>✧</i></li>
+          <li class="year-step"><span class="year-step__number">06</span><span class="year-step__name" data-en="Stronger than ever" data-ta="மேலும் வலுவான பந்தம்">Stronger than ever</span><span class="year-step__note" data-en="A love that keeps growing" data-ta="தொடர்ந்து வளரும் அன்பு">A love that keeps growing</span><i>✧</i></li>
+          <li class="year-step"><span class="year-step__number">07</span><span class="year-step__name" data-en="Forever, together" data-ta="என்றென்றும் ஒன்றாக">Forever, together</span><span class="year-step__note" data-en="The next chapter begins" data-ta="அடுத்த அத்தியாயம் தொடங்குகிறது">The next chapter begins</span><i>✧</i></li>
         </ol>
       </div>
-      <span class="chapter-number chapter-number--light">04 <i>/</i> 06</span>
+      <span class="chapter-number chapter-number--light">04 <i>/</i> 08</span>
+    </section>
+
+    <section class="muhurtham chapter" id="muhurtham" data-chapter>
+      <div class="muhurtham__backdrop"></div>
+      <div class="muhurtham__veil"></div>
+      <div class="muhurtham__bells" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="muhurtham__inner">
+        <div class="muhurtham__heading reveal">
+          <p class="eyebrow eyebrow--light" data-en="The sacred beginning" data-ta="புனிதமான தொடக்கம்">The sacred beginning</p>
+          <h2><span data-en="The Muhurtham" data-ta="முகூர்த்தம்">The Muhurtham</span><br><em data-en="A new chapter of forever." data-ta="என்றென்றும் தொடரும் புதிய அத்தியாயம்.">A new chapter of forever.</em></h2>
+          <p data-en="A morning filled with blessings, light and the love of everyone dear to us." data-ta="ஆசீர்வாதங்கள், ஒளி, நமக்குப் பிரியமானவர்களின் அன்பு நிறைந்த ஒரு காலை.">A morning filled with blessings, light and the love of everyone dear to us.</p>
+        </div>
+
+        <div class="muhurtham__scene reveal">
+          <div class="muhurtham__arch">
+            <div class="mandapam-top"><span class="garland garland--left">✿ ✿ ✿ ✿ ✿</span><span class="garland garland--right">✿ ✿ ✿ ✿ ✿</span></div>
+            <div class="mandapam-pillars"><i></i><i></i></div>
+            <div class="mandapam-light"></div>
+            <img class="muhurtham__kolam" src="assets/decor/kolam.svg" alt="" aria-hidden="true">
+            <div class="mandapam-lamps" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span><span>✦</span></div>
+          </div>
+
+          <div class="muhurtham__details">
+            <div class="muhurtham__event-mark">✧</div>
+            <p class="eyebrow" data-en="Hari Pranesh &amp; Nishithraa" data-ta="ஹரி பிரணேஷ் &amp; நிஷித்ரா">Hari Pranesh &amp; Nishithraa</p>
+            <h3 data-en="Muhurtham" data-ta="முகூர்த்தம்">Muhurtham</h3>
+            <div class="muhurtham-facts">
+              <div class="muhurtham-fact">
+                <span class="fact-icon">✧</span>
+                <div><small data-en="The date" data-ta="தேதி">The date</small><strong data-en="Friday, 26 February 2027" data-ta="வெள்ளிக்கிழமை, 26 பிப்ரவரி 2027">Friday, 26 February 2027</strong></div>
+              </div>
+              <div class="muhurtham-fact">
+                <span class="fact-icon">◷</span>
+                <div><small data-en="The auspicious time" data-ta="முகூர்த்த நேரம்">The auspicious time</small><strong>6:00 AM – 7:30 AM</strong><small data-en="India Standard Time (IST)" data-ta="இந்திய நேரம் (IST)">India Standard Time (IST)</small></div>
+              </div>
+              <div class="muhurtham-fact">
+                <span class="fact-icon">⌖</span>
+                <div><small data-en="The location" data-ta="இடம்">The location</small><strong data-en="To be shared soon" data-ta="விரைவில் பகிரப்படும்">To be shared soon</strong></div>
+              </div>
+            </div>
+
+            <div class="muhurtham-countdown">
+              <p class="countdown-kicker" data-en="Countdown to the Muhurtham" data-ta="முகூர்த்தத்திற்கு இன்னும்">Countdown to the Muhurtham</p>
+              <div class="countdown-grid">
+                <div class="countdown-unit"><strong id="muhurthamDays">---</strong><span data-en="Days" data-ta="நாட்கள்">Days</span></div>
+                <div class="countdown-unit"><strong id="muhurthamHours">--</strong><span data-en="Hours" data-ta="மணி">Hours</span></div>
+                <div class="countdown-unit"><strong id="muhurthamMinutes">--</strong><span data-en="Minutes" data-ta="நிமிடங்கள்">Minutes</span></div>
+                <div class="countdown-unit"><strong id="muhurthamSeconds">--</strong><span data-en="Seconds" data-ta="விநாடிகள்">Seconds</span></div>
+              </div>
+              <p class="countdown-caption" id="muhurthamCaption" data-en="Counting down to 6:00 AM · 26 February 2027" data-ta="26 பிப்ரவரி 2027 · காலை 6:00 மணிவரை">Counting down to 6:00 AM · 26 February 2027</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ceremony-details reveal">
+          <p class="ceremony-details__intro" data-en="A few beautiful details of the morning" data-ta="அந்த காலையின் சில அழகான அம்சங்கள்">A few beautiful details of the morning</p>
+          <div class="ceremony-tiles">
+            <details class="ceremony-tile">
+              <summary><span class="tile-symbol">✧</span><span data-en="The Kolam" data-ta="கோலம்">The Kolam</span><i>+</i></summary>
+              <p data-en="An intricate kolam welcomes the morning, a graceful symbol of warmth and auspicious beginnings." data-ta="அழகிய கோலம் அந்த காலையை வரவேற்கிறது — அன்பும் நல்ல தொடக்கமும் குறிக்கும் பாரம்பரிய அலங்காரம்.">An intricate kolam welcomes the morning, a graceful symbol of warmth and auspicious beginnings.</p>
+            </details>
+            <details class="ceremony-tile">
+              <summary><span class="tile-symbol">⌂</span><span data-en="The Mandapam" data-ta="மண்டபம்">The Mandapam</span><i>+</i></summary>
+              <p data-en="A flower-adorned setting, traditional textures and a warm glow create a beautiful space for the celebration." data-ta="மலர்களால் அலங்கரிக்கப்பட்ட சூழல், பாரம்பரிய வடிவங்கள், மென்மையான ஒளி — கொண்டாட்டத்திற்கான அழகான இடம்.">A flower-adorned setting, traditional textures and a warm glow create a beautiful space for the celebration.</p>
+            </details>
+            <details class="ceremony-tile">
+              <summary><span class="tile-symbol">♨</span><span data-en="The Deepam" data-ta="தீபம்">The Deepam</span><i>+</i></summary>
+              <p data-en="Rows of glowing lamps bring a gentle radiance to the morning and its meaningful moments." data-ta="ஒளிரும் விளக்குகளின் வரிசைகள் அந்த காலையின் அழகையும் அர்த்தமுள்ள தருணங்களையும் ஒளிரச் செய்கின்றன.">Rows of glowing lamps bring a gentle radiance to the morning and its meaningful moments.</p>
+            </details>
+            <details class="ceremony-tile">
+              <summary><span class="tile-symbol">❀</span><span data-en="Jasmine &amp; flowers" data-ta="மல்லிகையும் மலர்களும்">Jasmine &amp; flowers</span><i>+</i></summary>
+              <p data-en="Jasmine garlands and fresh flowers add fragrance, colour and softness to the celebration." data-ta="மல்லிகை மாலைகளும் புதுமலர்களும் மணம், நிறம், மென்மை ஆகியவற்றை கொண்டாட்டத்தில் சேர்க்கின்றன.">Jasmine garlands and fresh flowers add fragrance, colour and softness to the celebration.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+      <span class="chapter-number chapter-number--light">05 <i>/</i> 08</span>
     </section>
 
     <section class="blessings chapter" id="blessings" data-chapter>
@@ -152,43 +238,43 @@
         <span class="hanging-bell"><i></i></span><span class="hanging-bell hanging-bell--small"><i></i></span><span class="hanging-bell hanging-bell--large"><i></i></span><span class="hanging-bell hanging-bell--small"><i></i></span><span class="hanging-bell"><i></i></span>
       </div>
       <div class="blessings__copy reveal">
-        <p class="eyebrow eyebrow--light">A moment of gratitude</p>
-        <h2>A little lamp light.<br><em>A lifetime of love.</em></h2>
+        <p class="eyebrow eyebrow--light" data-en="A moment of gratitude" data-ta="நன்றியின் தருணம்">A moment of gratitude</p>
+        <h2><span data-en="A little lamp light." data-ta="சிறு விளக்கொளி.">A little lamp light.</span><br><em data-en="A lifetime of love." data-ta="வாழ்நாள் முழுதும் அன்பு.">A lifetime of love.</em></h2>
         <div class="gold-divider"><i></i><span>✧</span><i></i></div>
-        <p>With the love and blessings of our families, we would be honoured to have you with us as we celebrate this new beginning.</p>
-        <p class="blessings__small">MAY THE DAYS AHEAD BE FILLED WITH LIGHT</p>
+        <p data-en="With the love and blessings of our families, we would be honoured to have you with us as we celebrate this new beginning." data-ta="எங்கள் குடும்பத்தினரின் அன்பும் ஆசீர்வாதங்களும் நிறைந்த இந்த புதிய தொடக்கத்தை உங்களுடன் கொண்டாடுவது எங்களுக்கு பெருமை.">With the love and blessings of our families, we would be honoured to have you with us as we celebrate this new beginning.</p>
+        <p class="blessings__small" data-en="MAY THE DAYS AHEAD BE FILLED WITH LIGHT" data-ta="வரும் நாட்கள் ஒளியாலும் அன்பாலும் நிரம்பட்டும்">MAY THE DAYS AHEAD BE FILLED WITH LIGHT</p>
       </div>
-      <span class="chapter-number chapter-number--light">05 <i>/</i> 06</span>
+      <span class="chapter-number chapter-number--light">06 <i>/</i> 08</span>
     </section>
 
     <section class="invitation chapter light-chapter" id="invitation" data-chapter>
       <div class="invitation__photo reveal">
         <img src="assets/photos/couple-traditional-portrait.webp" alt="Hari Pranesh and Nishithraa in traditional wedding attire" loading="lazy">
-        <span class="invitation__photo-caption">A new chapter begins</span>
+        <span class="invitation__photo-caption" data-en="A new chapter begins" data-ta="புதிய அத்தியாயம் தொடங்குகிறது">A new chapter begins</span>
       </div>
       <div class="invitation__details reveal">
-        <p class="eyebrow">And a place for you in it all</p>
-        <h2>Our forever.<br><em>Your presence.</em></h2>
-        <p class="invitation__lead">With immense joy, we invite you to join us for our Wedding Reception.</p>
+        <p class="eyebrow" data-en="And a place for you in it all" data-ta="இந்த மகிழ்ச்சியில் உங்களுக்கும் ஓர் இடம்">And a place for you in it all</p>
+        <h2><span data-en="Our forever." data-ta="எங்கள் என்றென்றும்.">Our forever.</span><br><em data-en="Your presence." data-ta="உங்கள் வருகை.">Your presence.</em></h2>
+        <p class="invitation__lead" data-en="With immense joy, we invite you to join us for our Wedding Reception." data-ta="மிகுந்த மகிழ்ச்சியுடன் எங்கள் திருமண வரவேற்பில் கலந்து கொள்ள உங்களை அன்புடன் அழைக்கிறோம்.">With immense joy, we invite you to join us for our Wedding Reception.</p>
         <div class="reception-countdown" aria-label="Countdown to the reception date">
-          <p class="countdown-kicker">Until we celebrate</p>
+          <p class="countdown-kicker" data-en="Until we celebrate" data-ta="கொண்டாட்டத்திற்கு இன்னும்">Until we celebrate</p>
           <div class="countdown-grid">
-            <div class="countdown-unit"><strong id="countdownDays">---</strong><span>Days</span></div>
-            <div class="countdown-unit"><strong id="countdownHours">--</strong><span>Hours</span></div>
-            <div class="countdown-unit"><strong id="countdownMinutes">--</strong><span>Minutes</span></div>
-            <div class="countdown-unit"><strong id="countdownSeconds">--</strong><span>Seconds</span></div>
+            <div class="countdown-unit"><strong id="countdownDays">---</strong><span data-en="Days" data-ta="நாட்கள்">Days</span></div>
+            <div class="countdown-unit"><strong id="countdownHours">--</strong><span data-en="Hours" data-ta="மணி">Hours</span></div>
+            <div class="countdown-unit"><strong id="countdownMinutes">--</strong><span data-en="Minutes" data-ta="நிமிடங்கள்">Minutes</span></div>
+            <div class="countdown-unit"><strong id="countdownSeconds">--</strong><span data-en="Seconds" data-ta="விநாடிகள்">Seconds</span></div>
           </div>
-          <p class="countdown-caption" id="countdownCaption">Counting down to 27 February 2027 · India time</p>
+          <p class="countdown-caption" id="countdownCaption" data-en="Counting down to 27 February 2027 · India time" data-ta="27 பிப்ரவரி 2027 வரை · இந்திய நேரம்">Counting down to 27 February 2027 · India time</p>
         </div>
         <div class="event-details">
-          <div class="event-detail"><span class="event-detail__label">The occasion</span><strong>Wedding Reception</strong></div>
-          <div class="event-detail"><span class="event-detail__label">The date</span><strong>Saturday, 27 February 2027</strong></div>
-          <div class="event-detail"><span class="event-detail__label">The place</span><strong>Vel Arangam</strong><span>Namakkal, Tamil Nadu, India</span></div>
+          <div class="event-detail"><span class="event-detail__label" data-en="The occasion" data-ta="நிகழ்ச்சி">The occasion</span><strong data-en="Wedding Reception" data-ta="திருமண வரவேற்பு">Wedding Reception</strong></div>
+          <div class="event-detail"><span class="event-detail__label" data-en="The date" data-ta="தேதி">The date</span><strong data-en="Saturday, 27 February 2027" data-ta="சனிக்கிழமை, 27 பிப்ரவரி 2027">Saturday, 27 February 2027</strong></div>
+          <div class="event-detail"><span class="event-detail__label" data-en="The place" data-ta="இடம்">The place</span><strong>Vel Arangam</strong><span data-en="Namakkal, Tamil Nadu, India" data-ta="நாமக்கல், தமிழ்நாடு, இந்தியா">Namakkal, Tamil Nadu, India</span></div>
         </div>
-        <p class="invitation__blessing">Your presence and blessings will make our celebration truly special.</p>
-        <a class="button button--green" href="https://www.google.com/maps/search/?api=1&amp;query=Vel+Arangam%2C+Namakkal%2C+Tamil+Nadu%2C+India" target="_blank" rel="noopener noreferrer">Find your way to us <span>↗</span></a>
+        <p class="invitation__blessing" data-en="Your presence and blessings will make our celebration truly special." data-ta="உங்கள் வருகையும் ஆசீர்வாதங்களும் எங்கள் கொண்டாட்டத்தை சிறப்பாக்கும்.">Your presence and blessings will make our celebration truly special.</p>
+        <a class="button button--green" href="https://www.google.com/maps/search/?api=1&amp;query=Vel+Arangam%2C+Namakkal%2C+Tamil+Nadu%2C+India" target="_blank" rel="noopener noreferrer"><span data-en="Find your way to us" data-ta="எங்களைச் சந்திக்க வழி காணுங்கள்">Find your way to us</span> <span>↗</span></a>
       </div>
-      <span class="chapter-number">06 <i>/</i> 06</span>
+      <span class="chapter-number">07 <i>/</i> 08</span>
     </section>
 
     <footer class="closing">
@@ -196,15 +282,15 @@
       <p>Hari Pranesh <span>&amp;</span> Nishithraa</p>
       <span class="gold-divider"><i></i><span>✧</span><i></i></span>
       <small>27 · 02 · 2027&nbsp;&nbsp; | &nbsp;&nbsp;NAMAKKAL</small>
-      <a href="#home">Back to the beginning ↑</a>
+      <a href="#home" data-en="Back to the beginning ↑" data-ta="மீண்டும் தொடக்கத்திற்கு ↑">Back to the beginning ↑</a>
     </footer>
   </main>
 
   <div class="music-player" id="musicPlayer" aria-label="Music player">
     <button class="music-play" id="musicToggle" aria-label="Play music">▶</button>
-    <div class="music-meta"><span class="music-title">Flute instrumental</span><span class="music-status" id="musicStatus">Music is off</span></div>
+    <div class="music-meta"><span class="music-title" data-en="Flute instrumental" data-ta="புல்லாங்குழல் இசை">Flute instrumental</span><span class="music-status" id="musicStatus" data-en="Music is off" data-ta="இசை நிறுத்தப்பட்டுள்ளது">Music is off</span></div>
     <button class="music-mute" id="muteToggle" aria-label="Mute music">♪</button>
-    <label class="volume-label" for="volume">Volume</label>
+    <label class="volume-label" for="volume" data-en="Volume" data-ta="ஒலி அளவு">Volume</label>
     <input id="volume" type="range" min="0" max="1" step="0.05" value="0.45" aria-label="Music volume">
   </div>
   <audio id="backgroundMusic" preload="none" loop>
