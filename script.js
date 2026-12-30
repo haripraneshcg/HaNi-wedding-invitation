@@ -39,9 +39,48 @@
   if (document.readyState === "complete") finishLoading();
   else window.addEventListener("load", finishLoading, { once: true });
 
+  let heroWalkFrame = 0;
+  function updateHeroWalk() {
+    heroWalkFrame = 0;
+    if (!hero) return;
+
+    const scrollRange = Math.max(1, hero.offsetHeight - window.innerHeight);
+    const progress = reduceMotion
+      ? 1
+      : Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / scrollRange));
+    const isMobile = window.innerWidth <= 700;
+    const startDistance = window.innerWidth * (isMobile ? 0.18 : 0.28);
+    const walkOffset = startDistance * (1 - progress);
+    const walking = progress > 0.015 && progress < 0.985;
+    const gait = walking ? Math.sin(progress * Math.PI * 22) : 0;
+    const bob = gait * (isMobile ? 1.7 : 2.8);
+    const tilt = gait * 0.45;
+    const copyOpacity = Math.max(0, 1 - progress / 0.58);
+
+    hero.style.setProperty("--walk-offset", walkOffset.toFixed(1) + "px");
+    hero.style.setProperty("--walk-bob", bob.toFixed(2) + "px");
+    hero.style.setProperty("--walk-tilt", tilt.toFixed(2) + "deg");
+    hero.style.setProperty("--hero-copy-opacity", copyOpacity.toFixed(3));
+    hero.style.setProperty("--walk-progress", progress.toFixed(3));
+    hero.classList.toggle("is-met", progress >= 0.985);
+  }
+
+  function scheduleHeroWalk() {
+    if (!hero || heroWalkFrame) return;
+    heroWalkFrame = window.requestAnimationFrame(updateHeroWalk);
+  }
+
   function beginHeroScene() {
     if (!hero) return;
-    window.setTimeout(() => hero.classList.add("is-entered"), reduceMotion ? 0 : 180);
+    window.setTimeout(() => {
+      hero.classList.add("is-entered");
+      scheduleHeroWalk();
+    }, reduceMotion ? 0 : 180);
+  }
+
+  if (hero) {
+    window.addEventListener("scroll", scheduleHeroWalk, { passive: true });
+    window.addEventListener("resize", scheduleHeroWalk);
   }
   function closeWelcome() {
     if (welcome) welcome.classList.add("is-hidden");

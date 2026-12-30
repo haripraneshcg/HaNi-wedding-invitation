@@ -194,3 +194,76 @@
   .hero-petals i,.muhurtham__bells span{animation:none}
   .muhurtham__kolam{opacity:1;transform:translateX(-50%)}
 }
+
+/* Scroll-led couple entrance: the hero stays pinned while the couple walks together. */
+.hero{
+  height:190svh;
+  min-height:190svh;
+  display:block;
+  overflow:visible;
+  position:relative;
+}
+.hero__stage{
+  position:sticky;
+  top:0;
+  height:100svh;
+  min-height:560px;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  isolation:isolate;
+  background:var(--forest-deep);
+}
+.hero__image,.hero__shade{position:absolute;inset:0}
+.hero__content{
+  opacity:var(--hero-copy-opacity,1);
+  transition:opacity .18s linear;
+}
+.hero-actors{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none}
+.hero-actor{
+  height:min(62vh,620px);
+  width:auto;
+  max-width:32vw;
+  bottom:-2%;
+  left:50%;
+  right:auto;
+  opacity:0;
+  transition:opacity .7s ease,filter .7s ease;
+  translate:0 var(--walk-bob,0px);
+  rotate:var(--walk-tilt,0deg);
+  will-change:transform,translate,rotate;
+}
+.hero-actor--groom{
+  left:50%;
+  right:auto;
+  transform:translate3d(calc(-100% - 0.7vw - var(--walk-offset, 28vw)),0,0);
+  transform-origin:bottom center;
+}
+.hero-actor--bride{
+  left:50%;
+  right:auto;
+  transform:translate3d(calc(0.7vw + var(--walk-offset, 28vw)),0,0);
+  transform-origin:bottom center;
+}
+.hero.is-entered .hero-actor{opacity:1}
+.hero.is-met .hero-actor{filter:drop-shadow(0 22px 28px #080e0a70)}
+.hero.is-met .hero__content{opacity:0}
+@media(max-width:700px){
+  .hero{height:180svh;min-height:180svh}
+  .hero__stage{min-height:520px}
+  .hero__content{padding:100px 10px 220px;width:96%}
+  .hero-actor{height:min(44vh,420px);max-width:48vw;bottom:0}
+  .hero-actor--groom{transform:translate3d(calc(-100% - 1vw - var(--walk-offset, 18vw)),0,0)}
+  .hero-actor--bride{transform:translate3d(calc(1vw + var(--walk-offset, 18vw)),0,0)}
+  .hero__side-note{display:none}
+}
+@media(max-width:390px){
+  .hero-actor{height:39vh;max-width:49vw}
+  .hero__content{padding-bottom:205px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-actor{transition:none}
+  .hero-actor--groom{transform:translate3d(calc(-100% - 0.7vw),0,0)!important}
+  .hero-actor--bride{transform:translate3d(0.7vw,0,0)!important}
+  .hero__content{opacity:0!important}
+}
