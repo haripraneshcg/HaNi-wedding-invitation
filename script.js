@@ -83,7 +83,7 @@
     // The couple walks through nine generated poses during the first 78%,
     // then holds the together pose for the final part of the pinned scene.
     const walkProgress = clamp01(progress / 0.78);
-    const frameIndex = reduceMotion ? 8 : Math.min(8, Math.round(walkProgress * 8));
+    const frameIndex = Math.min(8, Math.round(walkProgress * 8));
     if (!heroMotionPaused) setCoupleFrame(frameIndex);
 
     const sunriseProgress = clamp01(progress / 0.78);
