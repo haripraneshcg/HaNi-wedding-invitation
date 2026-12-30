@@ -25,3 +25,13 @@ The inventory below describes the local project package. The media files themsel
 
 ## Riwaaz-inspired editorial redesign
 - `assets/temples/hero-gopuram.webp` — AI-generated 16:9 temple entrance background, 1440 × 810; to be added to the repository under this exact path.
+
+
+## V2 development assets (upload to `v2-development`)
+| Path | Source | Intended use |
+|---|---|---|
+| `assets/characters/groom-walk.webp` | AI-generated 2.5D illustration | Animated hero entrance |
+| `assets/characters/bride-walk.webp` | AI-generated 2.5D illustration crop | Animated hero entrance |
+| `assets/decor/kolam.svg` | Original vector artwork created for HaNi | Kolam reveal in Muhurtham scene |
+
+The V2 Muhurtham scene reuses the existing AI temple and brass-lamp visuals, with an original SVG kolam, CSS mandapam structure, subtle lamp lighting and an independent countdown. The exact venue is intentionally shown as “To be shared soon” until the couple supplies it.
