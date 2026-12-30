@@ -11,7 +11,7 @@ A bilingual Tamil–English, cinematic wedding invitation built with HTML, CSS a
 - EN / தமிழ் language switch.
 - Opening temple scene with separate animated 2.5D bride and groom character layers.
 - Existing real couple photographs remain in the story and reception chapters, not as the opening hero.
-- Seven symbolic milestones for the seven-year journey.
+- Eight symbolic milestones for the eight-year journey.
 - Dedicated Muhurtham chapter with dawn atmosphere, CSS mandapam composition, kolam reveal, interactive decorative-detail cards, soft optional bell chime and a live 6:00 AM IST countdown.
 - Separate reception countdown, venue details and Google Maps link.
 - User-controlled flute playback; bell chime only plays after the visitor chooses music.

@@ -303,7 +303,7 @@
     }));
   }
 
-  // Editorial reveals and seven milestones.
+  // Editorial reveals and eight milestones.
   const revealNodes = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !reduceMotion) {
     const revealObserver = new IntersectionObserver(entries => {
