@@ -39,101 +39,35 @@
   if (document.readyState === "complete") finishLoading();
   else window.addEventListener("load", finishLoading, { once: true });
 
-  let heroWalkFrame = 0;
-  const heroCouplePose = byId("heroCouplePose");
   const heroMotionToggle = byId("heroMotionToggle");
-  const coupleFrameSources = Array.from({ length: 9 }, (_, index) =>
-    "assets/animations/hero-couple/frame-" + String(index + 1).padStart(2, "0") + ".webp"
-  );
-  let activeCoupleFrame = -1;
   let heroMotionPaused = false;
 
-  // Preload the nine transparent CGI poses so scroll scrubbing stays smooth.
-  const coupleFrameCache = coupleFrameSources.map(src => {
-    const image = new Image();
-    image.src = src;
-    return image;
-  });
-
-  function clamp01(value) {
-    return Math.min(1, Math.max(0, value));
-  }
-
-  function setCoupleFrame(index) {
-    if (!heroCouplePose || index === activeCoupleFrame) return;
-    activeCoupleFrame = index;
-    const nextSrc = coupleFrameSources[index];
-    if (heroCouplePose.getAttribute("src") !== nextSrc) {
-      heroCouplePose.setAttribute("src", nextSrc);
+  function updateHeroMotionButton() {
+    if (!heroMotionToggle) return;
+    heroMotionToggle.setAttribute("aria-pressed", heroMotionPaused ? "true" : "false");
+    heroMotionToggle.setAttribute("aria-label", heroMotionPaused ? "Resume ambient motion" : "Pause ambient motion");
+    const label = heroMotionToggle.querySelector(".hero-motion-toggle__label");
+    const icon = heroMotionToggle.querySelector(".hero-motion-toggle__icon");
+    if (label) {
+      label.textContent = heroMotionPaused
+        ? (currentLanguage === "ta" ? "இயக்கத்தை மீண்டும் தொடங்கு" : "Resume ambience")
+        : (currentLanguage === "ta" ? "சுற்றுப்புற இயக்கத்தை நிறுத்து" : "Pause ambience");
     }
-    heroCouplePose.dataset.frame = String(index + 1);
-  }
-
-  function updateHeroWalk() {
-    heroWalkFrame = 0;
-    if (!hero) return;
-
-    const stage = hero.querySelector(".hero__stage");
-    const stageHeight = stage ? stage.clientHeight : window.innerHeight;
-    const scrollRange = Math.max(1, hero.offsetHeight - stageHeight);
-    const heroDocumentTop = hero.getBoundingClientRect().top + window.scrollY;
-    const progress = clamp01((window.scrollY - heroDocumentTop) / scrollRange);
-    const sceneHeight = stage ? stage.clientHeight : window.innerHeight;
-
-    // The couple walks through nine generated poses during the first 78%,
-    // then holds the together pose for the final part of the pinned scene.
-    const walkProgress = clamp01(progress / 0.78);
-    const frameIndex = Math.min(8, Math.round(walkProgress * 8));
-    if (!heroMotionPaused) setCoupleFrame(frameIndex);
-
-    const sunriseProgress = clamp01(progress / 0.78);
-    const sunRise = sceneHeight * 0.12 * sunriseProgress;
-    const sunOpacity = 0.18 + sunriseProgress * 0.82;
-    const raysOpacity = Math.pow(sunriseProgress, 1.15) * 0.9;
-    const copyOpacity = Math.max(0, 1 - progress / 0.52);
-    const bgShift = sceneHeight * 0.025 * progress;
-
-    hero.style.setProperty("--sun-rise", sunRise.toFixed(1) + "px");
-    hero.style.setProperty("--sun-opacity", sunOpacity.toFixed(3));
-    hero.style.setProperty("--rays-opacity", raysOpacity.toFixed(3));
-    hero.style.setProperty("--hero-copy-opacity", copyOpacity.toFixed(3));
-    hero.style.setProperty("--hero-bg-shift", bgShift.toFixed(1) + "px");
-    hero.style.setProperty("--couple-lift", (Math.sin(progress * Math.PI * 14) * 2.2 * (progress < 0.78 ? 1 : 0)).toFixed(2) + "px");
-    hero.style.setProperty("--bird-opacity", (0.45 + sunriseProgress * 0.45).toFixed(3));
-    hero.classList.toggle("is-walking", progress > 0.005 && progress < 0.78 && !heroMotionPaused);
-    hero.classList.toggle("is-met", progress >= 0.78);
-    hero.classList.toggle("is-paused-together", progress >= 1);
-
-    if (heroMotionToggle) {
-      heroMotionToggle.setAttribute("aria-pressed", heroMotionPaused ? "false" : "true");
-      heroMotionToggle.setAttribute("aria-label", heroMotionPaused ? "Play hero animation" : "Pause hero animation");
-      const label = heroMotionToggle.querySelector(".hero-motion-toggle__label");
-      const icon = heroMotionToggle.querySelector(".hero-motion-toggle__icon");
-      if (label) {
-        label.textContent = heroMotionPaused
-          ? (currentLanguage === "ta" ? "காட்சியை இயக்கு" : "Play scene")
-          : (currentLanguage === "ta" ? "காட்சியை நிறுத்து" : "Pause scene");
-      }
-      if (icon) icon.textContent = heroMotionPaused ? "▶" : "Ⅱ";
-    }
-  }
-
-  function scheduleHeroWalk() {
-    if (!hero || heroWalkFrame) return;
-    heroWalkFrame = window.requestAnimationFrame(updateHeroWalk);
+    if (icon) icon.textContent = heroMotionPaused ? "▶" : "Ⅱ";
   }
 
   function beginHeroScene() {
     if (!hero) return;
     window.setTimeout(() => {
       hero.classList.add("is-entered");
-      scheduleHeroWalk();
+      document.body.classList.remove("no-scroll", "is-loading");
+      document.documentElement.style.overflowY = "auto";
+      document.body.style.overflowY = "visible";
+      updateHeroMotionButton();
     }, reduceMotion ? 0 : 180);
   }
 
   if (hero) {
-    window.addEventListener("scroll", scheduleHeroWalk, { passive: true });
-    window.addEventListener("resize", scheduleHeroWalk);
     if (welcome && welcome.classList.contains("is-hidden")) {
       document.body.classList.remove("no-scroll");
       document.documentElement.style.overflowY = "auto";
@@ -143,10 +77,63 @@
       heroMotionToggle.addEventListener("click", () => {
         heroMotionPaused = !heroMotionPaused;
         hero.classList.toggle("motion-paused", heroMotionPaused);
-        if (!heroMotionPaused) scheduleHeroWalk();
-        else hero.classList.remove("is-walking");
-        scheduleHeroWalk();
+        updateHeroMotionButton();
       });
+    }
+  }
+
+  // Kerala Nair-inspired Muhurtham film: play only while visible and motion is allowed.
+  const nairThaliFilm = byId("nairThaliFilm");
+  const nairThaliFilmToggle = byId("nairThaliFilmToggle");
+  let nairFilmInView = false;
+  let nairFilmUserPaused = reduceMotion;
+
+  function updateNairFilmButton() {
+    if (!nairThaliFilmToggle || !nairThaliFilm) return;
+    const playing = !nairThaliFilm.paused;
+    nairThaliFilmToggle.setAttribute("aria-pressed", playing ? "true" : "false");
+    nairThaliFilmToggle.setAttribute("aria-label", playing ? "Pause the Muhurtham film" : "Play the Muhurtham film");
+    const label = nairThaliFilmToggle.querySelector(".muhurtham-film-toggle__label");
+    const icon = nairThaliFilmToggle.querySelector(".muhurtham-film-toggle__icon");
+    if (label) {
+      label.textContent = playing
+        ? (currentLanguage === "ta" ? "காணொளியை நிறுத்து" : "Pause film")
+        : (currentLanguage === "ta" ? "காணொளியை இயக்கு" : "Play film");
+    }
+    if (icon) icon.textContent = playing ? "Ⅱ" : "▶";
+  }
+
+  function syncNairFilmPlayback() {
+    if (!nairThaliFilm) return;
+    const shouldPlay = nairFilmInView && !nairFilmUserPaused && !document.hidden;
+    if (shouldPlay) {
+      const playAttempt = nairThaliFilm.play();
+      if (playAttempt && typeof playAttempt.catch === "function") {
+        playAttempt.catch(() => updateNairFilmButton());
+      }
+    } else {
+      nairThaliFilm.pause();
+    }
+    updateNairFilmButton();
+  }
+
+  if (nairThaliFilm && nairThaliFilmToggle) {
+    nairThaliFilm.addEventListener("play", updateNairFilmButton);
+    nairThaliFilm.addEventListener("pause", updateNairFilmButton);
+    nairThaliFilmToggle.addEventListener("click", () => {
+      nairFilmUserPaused = !nairFilmUserPaused;
+      syncNairFilmPlayback();
+    });
+    document.addEventListener("visibilitychange", syncNairFilmPlayback);
+    if ("IntersectionObserver" in window) {
+      const filmObserver = new IntersectionObserver(entries => {
+        nairFilmInView = entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= 0.3);
+        syncNairFilmPlayback();
+      }, { threshold: [0, 0.3, 0.6] });
+      filmObserver.observe(nairThaliFilm);
+    } else {
+      nairFilmInView = true;
+      syncNairFilmPlayback();
     }
   }
 
