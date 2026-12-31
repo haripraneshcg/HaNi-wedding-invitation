@@ -929,7 +929,7 @@
 
 /* Muhurtham video card: a cinematic Kerala Nair-inspired thaali reveal. */
 .muhurtham__film-card{position:relative;display:flex;flex-direction:column;min-width:0;margin:0;overflow:hidden;border:1px solid #c5a16491;background:linear-gradient(145deg,#1b251b,#0d1711);box-shadow:0 22px 65px #0006}
-.muhurtham__film-stage{position:relative;min-height:525px;flex:1;overflow:hidden;isolation:isolate;background:#1a1712 url("assets/muhurtham/nair-thali-poster.webp") center/cover no-repeat}
+.muhurtham__film-stage{position:relative;height:525px;min-height:525px;flex:1;overflow:hidden;isolation:isolate;background:#1a1712 url("assets/muhurtham/nair-thali-poster.webp") center/cover no-repeat}
 .muhurtham__film{position:absolute;inset:0;width:100%;height:100%;min-height:525px;display:block;object-fit:cover;background:#1a1712}
 .muhurtham__film-stage:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,#100e0a66 0%,transparent 38%,#100e0a24 100%)}
 .muhurtham__film-overlay{position:absolute;z-index:2;top:16px;left:16px;padding:9px 12px;border:1px solid #e8ca8a70;background:#16170fcc;color:#f2dbac;font:9px var(--sans);letter-spacing:1.8px;backdrop-filter:blur(8px)}
@@ -940,14 +940,14 @@
 .muhurtham-location-link:hover{color:#fff4d9!important}
 @media(max-width:700px){
  .muhurtham__scene{grid-template-columns:1fr!important}
- .muhurtham__film-stage{min-height:310px}
+ .muhurtham__film-stage{height:310px;min-height:310px}
  .muhurtham__film{min-height:310px}
  .muhurtham__film-caption{font-size:14px;padding:13px 14px}
  .muhurtham-film-toggle{right:10px;bottom:10px;padding:8px 11px;font-size:9px}
  .muhurtham__film-overlay{top:10px;left:10px;font-size:8px}
  .muhurtham-location-link{font-size:16px}
 }
-@media(max-width:390px){.muhurtham__film-stage{min-height:260px}.muhurtham__film{min-height:260px}}
+@media(max-width:390px){.muhurtham__film-stage{height:260px;min-height:260px}.muhurtham__film{min-height:260px}}
 @media(prefers-reduced-motion:reduce){
  .hero-sun-rays{animation:none!important;opacity:.16!important}
  .hero-bird,.hero-bird path,.hero-petals i{animation:none!important}
