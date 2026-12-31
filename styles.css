@@ -888,3 +888,67 @@
   to{transform:scaleY(1.08) rotate(-2deg)}
 }
 .hero.motion-paused .hero-bird .bird-wing{animation-play-state:paused!important}
+
+
+/* HaNi static Vanakkam hero: no walking/sprite animation, with a living environment. */
+.hero{display:block!important;position:relative!important;width:100%!important;height:100svh!important;min-height:680px!important;max-height:none!important;overflow:hidden!important;margin:0!important;padding:0!important}
+.hero__stage{position:relative!important;top:auto!important;display:block!important;width:100%!important;height:100%!important;min-height:680px!important;min-width:0!important;margin:0!important;padding:0!important;overflow:hidden!important;isolation:isolate!important}
+.hero__image{position:absolute!important;z-index:0!important;inset:0!important;width:100%!important;height:100%!important;background-image:url("assets/hero/vanakkam-courtyard.webp")!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;transform:scale(1.035);will-change:transform}
+.hero__shade{position:absolute!important;z-index:1!important;inset:0!important;background:linear-gradient(0deg,#08140eb3 0%,transparent 42%,#08140e38 100%),linear-gradient(90deg,#07130d27,transparent 48%,#07130d27)!important}
+.hero-sunrise{position:absolute!important;z-index:2!important;inset:0!important;overflow:hidden!important;pointer-events:none!important}
+.hero-sun-rays{opacity:.22!important;mix-blend-mode:screen;filter:blur(3px);animation:hani-soft-rays 11s ease-in-out infinite alternate}
+@keyframes hani-soft-rays{from{opacity:.14;filter:blur(4px)}to{opacity:.28;filter:blur(8px)}}
+.hero__content{position:absolute!important;z-index:7!important;left:50%!important;top:39%!important;transform:translate(-50%,-50%)!important;width:min(900px,84vw)!important;max-width:900px!important;margin:0!important;padding:0 20px!important;opacity:1!important;box-sizing:border-box!important}
+.hero__content.reveal,.hero__content.reveal.is-visible{opacity:1!important;transform:translate(-50%,-50%)!important}
+.hero__brand{font-size:clamp(78px,12vw,148px)!important}
+.hero__names{letter-spacing:clamp(1.5px,.25vw,4px)!important}
+.hero__side-note,.hero__bottom-note{z-index:6!important;color:#f3e8d4!important;text-shadow:0 2px 14px #0009}
+.hero__side-note{right:3.5%!important}
+.hero-motion-toggle{z-index:9!important;left:clamp(14px,2.6vw,42px)!important;bottom:clamp(16px,2.5vh,32px)!important}
+.hero-petals{z-index:4!important}
+.hero-birds{z-index:3!important}
+.hero.motion-paused .hero-bird,.hero.motion-paused .hero-bird path,.hero.motion-paused .hero-petals i,.hero.motion-paused .hero-sun-rays{animation-play-state:paused!important}
+.hero.is-entered .hero-bird,.hero.is-entered .hero-petals i{animation-play-state:running}
+@media(max-width:700px){
+ .hero{height:100svh!important;min-height:700px!important}
+ .hero__stage{min-height:700px!important}
+ .hero__image{background-size:126% auto!important;background-position:center bottom!important;background-color:#14251d!important}
+ .hero__shade{background:linear-gradient(0deg,#08140e88 0%,transparent 54%,#08140e55 100%)!important}
+ .hero__content{top:31%!important;width:94vw!important;max-width:94vw!important;padding:0 8px!important}
+ .hero__kicker{font-size:8px!important;letter-spacing:2.1px!important;margin-bottom:15px!important}
+ .hero__brand{font-size:clamp(68px,19vw,92px)!important;letter-spacing:-3px!important}
+ .hero__names{font-size:9px!important;letter-spacing:1.4px!important;margin-top:20px!important}
+ .hero__occasion{font-size:19px!important;margin-top:16px!important}
+ .hero__date{font-size:8px!important;letter-spacing:1.2px!important}
+ .hero__side-note{display:none!important}
+ .hero__bottom-note{font-size:7px!important;left:12px!important;bottom:19px!important}
+ .hero-motion-toggle{left:auto!important;right:12px!important;bottom:12px!important;padding:7px 10px!important}
+ .hero-bird--one{top:18%!important}.hero-bird--two{top:24%!important}.hero-bird--three{top:14%!important}.hero-bird--four{top:30%!important}
+}
+@media(max-width:390px){.hero{min-height:660px!important}.hero__stage{min-height:660px!important}.hero__content{top:29%!important}.hero__brand{font-size:68px!important}}
+
+/* Muhurtham video card: a cinematic Kerala Nair-inspired thaali reveal. */
+.muhurtham__film-card{position:relative;display:flex;flex-direction:column;min-width:0;margin:0;overflow:hidden;border:1px solid #c5a16491;background:linear-gradient(145deg,#1b251b,#0d1711);box-shadow:0 22px 65px #0006}
+.muhurtham__film-stage{position:relative;min-height:525px;flex:1;overflow:hidden;isolation:isolate;background:#1a1712 url("assets/muhurtham/nair-thali-poster.webp") center/cover no-repeat}
+.muhurtham__film{position:absolute;inset:0;width:100%;height:100%;min-height:525px;display:block;object-fit:cover;background:#1a1712}
+.muhurtham__film-stage:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,#100e0a66 0%,transparent 38%,#100e0a24 100%)}
+.muhurtham__film-overlay{position:absolute;z-index:2;top:16px;left:16px;padding:9px 12px;border:1px solid #e8ca8a70;background:#16170fcc;color:#f2dbac;font:9px var(--sans);letter-spacing:1.8px;backdrop-filter:blur(8px)}
+.muhurtham-film-toggle{position:absolute;z-index:3;right:16px;bottom:16px;display:flex;align-items:center;gap:9px;border:1px solid #e5c987a8;border-radius:999px;padding:10px 14px;color:#f6e8c9;background:#111810d9;font:10px var(--sans);letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(8px)}
+.muhurtham-film-toggle__icon{color:#f0cf88;font-size:13px}
+.muhurtham__film-caption{padding:16px 18px 17px;color:#dccba8;font:italic 15px/1.6 var(--serif);background:#111d16;border-top:1px solid #c5a16450}
+.muhurtham-location-link{color:#f0d69e!important;text-decoration:underline;text-decoration-color:#c5a16488;text-underline-offset:4px;font:500 17px/1.45 var(--serif)}
+.muhurtham-location-link:hover{color:#fff4d9!important}
+@media(max-width:700px){
+ .muhurtham__scene{grid-template-columns:1fr!important}
+ .muhurtham__film-stage{min-height:310px}
+ .muhurtham__film{min-height:310px}
+ .muhurtham__film-caption{font-size:14px;padding:13px 14px}
+ .muhurtham-film-toggle{right:10px;bottom:10px;padding:8px 11px;font-size:9px}
+ .muhurtham__film-overlay{top:10px;left:10px;font-size:8px}
+ .muhurtham-location-link{font-size:16px}
+}
+@media(max-width:390px){.muhurtham__film-stage{min-height:260px}.muhurtham__film{min-height:260px}}
+@media(prefers-reduced-motion:reduce){
+ .hero-sun-rays{animation:none!important;opacity:.16!important}
+ .hero-bird,.hero-bird path,.hero-petals i{animation:none!important}
+}
