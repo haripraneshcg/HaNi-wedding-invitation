@@ -1,0 +1,50 @@
+{
+ "groom": {
+  "stride": 0.78,
+  "walk": {
+   "figure": 0.9912,
+   "aspect": 0.7137,
+   "frames": [
+    "assets/characters/film/groom-walk-000.webp",
+    "assets/characters/film/groom-walk-001.webp",
+    "assets/characters/film/groom-walk-002.webp",
+    "assets/characters/film/groom-walk-003.webp",
+    "assets/characters/film/groom-walk-004.webp",
+    "assets/characters/film/groom-walk-005.webp"
+   ]
+  },
+  "welcome": {
+   "figure": 0.9688,
+   "aspect": 0.5402,
+   "frames": [
+    "assets/characters/film/groom-welcome-000.webp",
+    "assets/characters/film/groom-welcome-001.webp",
+    "assets/characters/film/groom-welcome-002.webp"
+   ]
+  }
+ },
+ "bride": {
+  "stride": 0.66,
+  "walk": {
+   "figure": 0.9856,
+   "aspect": 0.6923,
+   "frames": [
+    "assets/characters/film/bride-walk-000.webp",
+    "assets/characters/film/bride-walk-001.webp",
+    "assets/characters/film/bride-walk-002.webp",
+    "assets/characters/film/bride-walk-003.webp",
+    "assets/characters/film/bride-walk-004.webp",
+    "assets/characters/film/bride-walk-005.webp"
+   ]
+  },
+  "welcome": {
+   "figure": 0.99,
+   "aspect": 0.6567,
+   "frames": [
+    "assets/characters/film/bride-welcome-000.webp",
+    "assets/characters/film/bride-welcome-001.webp",
+    "assets/characters/film/bride-welcome-002.webp"
+   ]
+  }
+ }
+}

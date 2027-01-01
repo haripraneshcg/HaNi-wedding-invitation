@@ -35,3 +35,11 @@ The old main branch and current live website are not changed by this development
 
 ## GitHub Pages
 The live site still publishes from `main`. After V2 is reviewed and approved, merge the completed V2 branch into `main` to publish it.
+
+## Opening scene (hero.js / hero.css)
+- The temple picture is split into sky, temple and foreground layers in `assets/hero/` (rebuild with `python3 tools/build_layers.py`).
+- The couple currently uses temporary stand-in frames in `assets/characters/film/`.
+- To replace them with green-screen video clips (needs ffmpeg, numpy, opencv-python):
+  - `python3 tools/key_clip.py groom walk clip.mp4 --start S --end E` (one full walk cycle)
+  - `python3 tools/key_clip.py groom welcome clip.mp4`
+  - Use `bride` for the bride's clips.

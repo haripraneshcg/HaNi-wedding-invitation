@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#17251d">
   <meta name="description" content="Hari Pranesh and Nishithraa — an eight-year journey, a Muhurtham and a wedding reception in Namakkal.">
   <title>HaNi — Hari Pranesh &amp; Nishithraa</title>
-  <link rel="preload" as="image" href="assets/temples/hero-gopuram.webp">
-  <link rel="preload" as="image" href="assets/characters/groom-walk.webp">
-  <link rel="preload" as="image" href="assets/characters/bride-walk-v2.webp">
+  <link rel="preload" as="image" href="assets/hero/temple.webp">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="hero.css">
   <script defer src="script.js"></script>
+  <script defer src="hero.js"></script>
 </head>
 <body class="is-loading no-scroll">
   <div class="preloader" id="preloader" aria-label="Preparing your invitation">
@@ -62,48 +62,21 @@
   </nav>
 
   <main>
-    <section class="hero chapter" id="home" data-chapter>
-      <div class="hero__stage">
-      <div class="hero__image" aria-hidden="true"></div>
-      <div class="hero__shade"></div>
-      <div class="hero-sunrise" aria-hidden="true">
-        <div class="hero-sun-rays"></div>
-        <div class="hero-sun-glow"></div>
-        <div class="hero-sun"></div>
-      </div>
-      <div class="hero-birds" aria-hidden="true">
-        <svg class="hero-bird hero-bird--one" viewBox="0 0 80 40"><path class="bird-wing bird-wing--left" d="M40 22 C28 7 12 5 2 15 C17 11 29 17 40 29Z"/><path class="bird-wing bird-wing--right" d="M40 22 C52 7 68 5 78 15 C63 11 51 17 40 29Z"/></svg>
-        <svg class="hero-bird hero-bird--two" viewBox="0 0 80 40"><path class="bird-wing bird-wing--left" d="M40 22 C28 7 12 5 2 15 C17 11 29 17 40 29Z"/><path class="bird-wing bird-wing--right" d="M40 22 C52 7 68 5 78 15 C63 11 51 17 40 29Z"/></svg>
-        <svg class="hero-bird hero-bird--three" viewBox="0 0 80 40"><path class="bird-wing bird-wing--left" d="M40 22 C28 7 12 5 2 15 C17 11 29 17 40 29Z"/><path class="bird-wing bird-wing--right" d="M40 22 C52 7 68 5 78 15 C63 11 51 17 40 29Z"/></svg>
-        <svg class="hero-bird hero-bird--four" viewBox="0 0 80 40"><path class="bird-wing bird-wing--left" d="M40 22 C28 7 12 5 2 15 C17 11 29 17 40 29Z"/><path class="bird-wing bird-wing--right" d="M40 22 C52 7 68 5 78 15 C63 11 51 17 40 29Z"/></svg>
-      </div>
-      <div class="hero__ornament hero__ornament--top">✳</div>
-      <div class="hero__content reveal">
-        <p class="hero__kicker" data-en="Stone. Light. A story that grew." data-ta="கல். ஒளி. மலர்ந்த ஒரு காதல் கதை.">Stone. Light. A story that grew.</p>
-        <p class="hero__brand">HaNi</p>
-        <p class="hero__names"><span data-en="HARI PRANESH" data-ta="ஹரி ப்ரணேஷ்">HARI PRANESH</span> <span>&amp;</span> <span data-en="NISHITHRAA" data-ta="நிஷித்ரா">NISHITHRAA</span></p>
-        <div class="gold-divider"><i></i><span>✧</span><i></i></div>
-        <p class="hero__occasion" data-en="A journey of eight years" data-ta="எட்டு ஆண்டுகளின் அன்புப் பயணம்">A journey of eight years</p>
-        <p class="hero__date" data-en="Wedding celebration · February 2027" data-ta="திருமணக் கொண்டாட்டம் · பிப்ரவரி 2027">Wedding celebration · February 2027</p>
-        <a class="scroll-invite" href="#story"><span class="scroll-invite__circle">↓</span><span data-en="Scroll to unfold" data-ta="எங்கள் கதையைத் தொடருங்கள்">Scroll to unfold</span></a>
-      </div>
-      <div class="hero-actors" aria-label="Realistic animated miniature figures of Hari Pranesh and Nishithraa">
-        <img
-          class="hero-couple-pose"
-          id="heroCouplePose"
-          src="assets/animations/hero-couple/frame-01.webp"
-          alt="Hari Pranesh and Nishithraa walking toward one another"
-          draggable="false"
-          fetchpriority="high"
-        >
-      </div>
-     <span class="hero__side-note" data-en="An eight-year journey of love" data-ta="எட்டு ஆண்டுகள் நீண்ட அன்புப் பயணம்">An eight-year journey of love</span>
-      <button class="hero-motion-toggle" id="heroMotionToggle" type="button" aria-pressed="true" aria-label="Pause hero animation">
-        <span class="hero-motion-toggle__icon" aria-hidden="true">Ⅱ</span>
-        <span class="hero-motion-toggle__label" data-en="Pause scene" data-ta="காட்சியை நிறுத்து">Pause scene</span>
-      </button>
-      <span class="hero__bottom-note" data-en="WITH THE BLESSINGS OF OUR FAMILIES" data-ta="எங்கள் குடும்பத்தினரின் ஆசீர்வாதங்களுடன்">WITH THE BLESSINGS OF OUR FAMILIES</span>
-      <div class="hero-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <section class="film chapter" id="home" data-chapter>
+      <div class="film__stage">
+        <canvas id="filmCanvas" role="img" aria-label="At sunrise before a temple gopuram, Hari Pranesh and Nishithraa walk toward one another as you scroll"></canvas>
+        <div class="film__title">
+          <p data-en="Stone. Light. A story that grew." data-ta="கல். ஒளி. மலர்ந்த ஒரு காதல் கதை.">Stone. Light. A story that grew.</p>
+          <h1>HaNi</h1>
+          <p><span data-en="HARI PRANESH" data-ta="ஹரி ப்ரணேஷ்">HARI PRANESH</span> &amp; <span data-en="NISHITHRAA" data-ta="நிஷித்ரா">NISHITHRAA</span></p>
+          <p data-en="Wedding celebration · February 2027" data-ta="திருமணக் கொண்டாட்டம் · பிப்ரவரி 2027">Wedding celebration · February 2027</p>
+        </div>
+        <div class="film__welcome">
+          <p data-en="WITH THE BLESSINGS OF OUR FAMILIES" data-ta="எங்கள் குடும்பத்தினரின் ஆசீர்வாதங்களுடன்">WITH THE BLESSINGS OF OUR FAMILIES</p>
+          <strong data-en="We welcome you" data-ta="உங்களை அன்புடன் வரவேற்கிறோம்">We welcome you</strong>
+        </div>
+        <button class="film__pause" id="filmPause" type="button"><span data-en="Pause scene" data-ta="காட்சியை நிறுத்து">Pause scene</span></button>
+        <span class="film__hint" data-en="Scroll ↓" data-ta="கீழே உருட்டுங்கள் ↓">Scroll ↓</span>
       </div>
     </section>
 
